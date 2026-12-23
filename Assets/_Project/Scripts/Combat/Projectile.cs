@@ -1,9 +1,10 @@
+using LastHaven.Effects;
 using UnityEngine;
 
 namespace LastHaven.Combat
 {
     /// <summary>
-    /// Ateşli silah mermisi. Fizik bileşeni gerektirmez: her fizik adımında önündeki
+    /// Ateşli silah mermisi ve Tükürücü zombinin asidi. Fizik bileşeni gerektirmez: her fizik adımında önündeki
     /// mesafeyi ışınla (Raycast) kontrol eder, bu yüzden hızlı mermiler duvarın içinden geçmez.
     /// Bir düşmana veya engele çarpınca yok olur.
     ///
@@ -18,6 +19,10 @@ namespace LastHaven.Combat
 
         [Tooltip("Mermi ne olursa olsun en fazla bu kadar saniye yaşar.")]
         [SerializeField, Min(0.1f)] private float maxLifetime = 3f;
+
+        [Header("Çarpma efekti (0 parçacık = efekt yok)")]
+        [SerializeField, Min(0)] private int impactParticles;
+        [SerializeField] private Color impactColor = Color.white;
 
         private Vector2 direction;
         private float speed;
@@ -57,6 +62,7 @@ namespace LastHaven.Combat
                 {
                     target.TakeDamage(new DamageInfo(damage, team, source, hit.point, direction * knockbackForce));
                 }
+                if (impactParticles > 0) EffectsManager.Burst(hit.point, impactColor, impactParticles);
                 Destroy(gameObject);
                 return;
             }

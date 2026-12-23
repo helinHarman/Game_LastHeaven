@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using LastHaven.AI;
+using LastHaven.Audio;
 using LastHaven.Characters;
 using LastHaven.Combat;
 using LastHaven.Core;
@@ -13,6 +14,8 @@ namespace LastHaven.Enemies
     /// Zombinin beyni: durum makinesini (Patrol, Detect, Chase, Attack, Return, Dead) çalıştırır,
     /// hareketi, yol takibini, saldırıyı ve ölümü yönetir. Bütün sayısal ayarlar EnemyData'dan gelir;
     /// Normal ve Fast zombi aynı script, farklı EnemyData kullanır.
+    /// Tükürücü de bu scripti kullanır; EnemyData'sında "Spit Prefab" dolu olduğu için ek olarak
+    /// Spit (tükür), Retreat (geri çekil) ve Flee (kaç) durumlarına girebilir.
     ///
     /// Konum: Zombi prefab'ının KÖK nesnesi.
     /// Gerekli: Rigidbody2D, Collider2D, Health (Team = Enemy), EnemyVision, CharacterAnimator.
@@ -84,6 +87,17 @@ namespace LastHaven.Enemies
         public ZombieReturnState ReturnState { get; private set; }
         public ZombieDeadState DeadState { get; private set; }
         public ZombieSiegeState SiegeState { get; private set; }
+        public ZombieSpitState SpitState { get; private set; }
+        public ZombieRetreatState RetreatState { get; private set; }
+        public ZombieFleeState FleeState { get; private set; }
+
+        // ---- Tükürücü ----
+        /// <summary>Uzaktan asit tüküren zombi mi? (EnemyData'da Spit Prefab dolu)</summary>
+        public bool IsSpitter => data != null && data.SpitPrefab != null;
+        /// <summary>Bu zamandan önce tekrar geri çekilmez (Retreat ile Spit arasında titremesin).</summary>
+        public float NextRetreatTime { get; set; }
+        /// <summary>Bu zamandan önce tekrar kaçmaz.</summary>
+        public float NextFleeTime { get; set; }
 
         // ---- Kuşatma (Phase 8: gece dalgaları) ----
         /// <summary>Kasabaya saldıran dalga zombisi mi? Devriye/geri dönüş yerine hedefe yürür, yolu kapalıysa duvar kırar.</summary>
@@ -100,6 +114,8 @@ namespace LastHaven.Enemies
 
         public bool HasTarget => Target != null && targetHealth != null && !targetHealth.IsDead;
         public Vector2 TargetAimPoint => (Vector2)Target.position + new Vector2(0f, 0.5f);
+        /// <summary>Asidin nişan noktası: oyuncunun gövdesi.</summary>
+        private Vector2 SpitAimPoint => (Vector2)Target.position + new Vector2(0f, 0.25f);
         public float DistanceToTarget => Target != null ? Vector2.Distance(Body.position, Target.position) : float.PositiveInfinity;
 
         private void Awake()
@@ -136,6 +152,9 @@ namespace LastHaven.Enemies
             ReturnState = new ZombieReturnState(this);
             DeadState = new ZombieDeadState(this);
             SiegeState = new ZombieSiegeState(this);
+            SpitState = new ZombieSpitState(this);
+            RetreatState = new ZombieRetreatState(this);
+            FleeState = new ZombieFleeState(this);
         }
 
         private void OnEnable()
@@ -158,6 +177,7 @@ namespace LastHaven.Enemies
         private void Update()
         {
             AcquireTarget();
+            if (IsFighting && ShouldFlee) ChangeState(FleeState);
             currentState?.Tick(Time.deltaTime);
             CheckStuck();
         }
@@ -395,6 +415,46 @@ namespace LastHaven.Enemies
             return false;
         }
 
+        // ---------------- Geri çekilme ve kaçma ----------------
+
+        /// <summary>Oyuncuyla savaş hâlinde mi? (kovalıyor, vuruyor, tükürüyor ya da geri çekiliyor)</summary>
+        private bool IsFighting => currentState == ChaseState || currentState == AttackState ||
+                                   currentState == SpitState || currentState == RetreatState;
+
+        /// <summary>Canı kaçma sınırının altında mı ve kaçma bekleme süresi doldu mu?</summary>
+        private bool ShouldFlee => HasTarget && Health.Normalized <= data.FleeHealthRatio && Time.time >= NextFleeTime;
+
+        // Önce oyuncunun tam tersi yön denenir, orası kapalıysa giderek yana açılır.
+        private static readonly float[] EscapeAngles = { 0f, 30f, -30f, 60f, -60f, 90f, -90f };
+
+        /// <summary>
+        /// Oyuncudan uzağa giden bir yol kurar (sonra FollowPath ile yürünür).
+        /// Hiçbir yön açık değilse, yani köşeye sıkıştıysa false döner.
+        /// </summary>
+        public bool TrySetEscapePath(float distance)
+        {
+            Vector2 away = Body.position - (Vector2)Target.position;
+            away = away.sqrMagnitude > 0.0001f ? away.normalized : -FacingDirection;
+            PathfindingGrid grid = PathfindingGrid.Instance;
+            bool hasGrid = grid != null && grid.IsReady;
+
+            foreach (float angle in EscapeAngles)
+            {
+                Vector2 direction = Quaternion.Euler(0f, 0f, angle) * away;
+                Vector2 point = Body.position + direction * distance;
+
+                bool isOpen = hasGrid ? grid.IsWalkable(point) : HasDirectPathTo(point);
+                if (!isOpen || !SetDestination(point) || !HasPath) continue;
+
+                // Yol bir engelin etrafından dolaşıp oyuncunun üstüne gidiyorsa bu yönü seçme.
+                Vector2 firstStep = (path[0] - Body.position).normalized;
+                if (Vector2.Dot(firstStep, away) > -0.3f) return true;
+            }
+
+            ClearPath();
+            return false;
+        }
+
         // ---------------- Savaş ----------------
 
         public void PlayAttackAnimation()
@@ -414,6 +474,27 @@ namespace LastHaven.Enemies
                                                    Target.position, direction * data.AttackKnockback));
         }
 
+        /// <summary>Ağızdan oyuncuya giden yol açık mı? (asit duvar köşesine çarpmasın)</summary>
+        public bool HasLineOfFire => HasTarget && Vision.HasClearPath(Vision.EyePosition, SpitAimPoint, 0.15f);
+
+        /// <summary>Tükürme animasyonunun atış anında çağrılır: oyuncunun o anki yerine asit fırlatır.</summary>
+        public void SpitAtTarget()
+        {
+            if (!HasTarget) return;
+            Vector2 mouth = Vision.EyePosition;
+            Vector2 direction = SpitAimPoint - mouth;
+
+            Projectile acid = Instantiate(data.SpitPrefab, mouth, Quaternion.identity);
+            acid.Launch(direction, data.SpitSpeed, data.AttackDamage, data.AttackKnockback,
+                        Team.Enemy, gameObject, data.SpitRange * 1.5f);
+
+            AudioManager sounds = AudioManager.Instance;
+            if (sounds != null && sounds.Library != null)
+            {
+                sounds.PlaySfxAtPosition(sounds.Library.ZombieAttack, mouth, 0.8f);
+            }
+        }
+
         private void OnDamaged(DamageInfo info, float applied)
         {
             if (info.SourceTeam == Team.Player)
@@ -430,7 +511,7 @@ namespace LastHaven.Enemies
             }
 
             // Vurulan zombi saldırganın peşine düşer.
-            if (info.Source != null && currentState != ChaseState && currentState != AttackState)
+            if (info.Source != null && !IsFighting && currentState != FleeState)
             {
                 AlertTo(info.Source.transform.position);
                 ChangeState(ChaseState);

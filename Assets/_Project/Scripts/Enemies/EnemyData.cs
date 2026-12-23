@@ -1,3 +1,4 @@
+using LastHaven.Combat;
 using UnityEngine;
 
 namespace LastHaven.Enemies
@@ -39,6 +40,28 @@ namespace LastHaven.Enemies
         [field: Tooltip("Saldırı animasyonu başladıktan kaç saniye sonra hasar verir.")]
         [field: SerializeField, Min(0f)] public float AttackWindup { get; private set; } = 0.35f;
         [field: SerializeField, Min(0f)] public float AttackKnockback { get; private set; } = 3f;
+
+        [field: Header("Uzaktan saldırı (boş bırakılırsa zombi sadece yakından vurur)")]
+        [field: Tooltip("Tükürülen asit prefab'ı. Doluysa zombi Tükürücü gibi davranır.")]
+        [field: SerializeField] public Projectile SpitPrefab { get; private set; }
+        [field: Tooltip("Oyuncu bu mesafeye girince durup tükürür.")]
+        [field: SerializeField, Min(0.5f)] public float SpitRange { get; private set; } = 6f;
+        [field: Tooltip("Asidin hızı. Oyuncu yana koşarak kaçabilsin diye mermiden çok daha yavaştır.")]
+        [field: SerializeField, Min(0.1f)] public float SpitSpeed { get; private set; } = 7f;
+        [field: Tooltip("Oyuncu bu mesafeden daha yakına gelirse zombi geri çekilir.")]
+        [field: SerializeField, Min(0f)] public float RetreatRange { get; private set; } = 3f;
+        [field: SerializeField, Min(0f)] public float RetreatSpeed { get; private set; } = 2.4f;
+
+        [field: Header("Kaçma (0 = hiç kaçmaz)")]
+        [field: Tooltip("Can bu orana düşünce kaçar. 0.35 = canın %35'i.")]
+        [field: SerializeField, Range(0f, 1f)] public float FleeHealthRatio { get; private set; }
+        [field: SerializeField, Min(0f)] public float FleeSpeed { get; private set; } = 4f;
+        [field: Tooltip("Oyuncudan bu kadar uzaklaşınca kaçmayı bırakır.")]
+        [field: SerializeField, Min(0f)] public float FleeSafeDistance { get; private set; } = 11f;
+        [field: Tooltip("En fazla bu kadar saniye kaçar, sonra dönüp yine savaşır.")]
+        [field: SerializeField, Min(0f)] public float FleeDuration { get; private set; } = 4f;
+        [field: Tooltip("Bir kaçıştan sonra tekrar kaçabilmesi için geçmesi gereken süre.")]
+        [field: SerializeField, Min(0f)] public float FleeCooldown { get; private set; } = 8f;
 
         [field: Header("Ödüller")]
         [field: SerializeField, Min(0)] public int XpReward { get; private set; } = 20;

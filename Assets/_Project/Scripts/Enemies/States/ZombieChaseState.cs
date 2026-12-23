@@ -5,7 +5,7 @@ namespace LastHaven.Enemies.States
     /// <summary>
     /// 3. CHASE: Oyuncuyu takip eder.
     /// - Görüyor ve arada engel yoksa düz koşar; engel varsa A* yolu kullanır.
-    /// - Saldırı menziline girince Attack.
+    /// - Saldırı menziline girince Attack (Tükürücü ise tükürme menziline girince Spit).
     /// - Gözden kaybederse son görüldüğü yere gider; hafıza süresi dolarsa Return.
     /// </summary>
     public class ZombieChaseState : ZombieState
@@ -40,6 +40,12 @@ namespace LastHaven.Enemies.States
             if (visible)
             {
                 searchingLastKnown = false;
+
+                if (Zombie.IsSpitter && Zombie.DistanceToTarget <= Data.SpitRange && Zombie.HasLineOfFire)
+                {
+                    Zombie.ChangeState(Zombie.SpitState);
+                    return;
+                }
 
                 if (Zombie.DistanceToTarget <= Data.AttackRange)
                 {

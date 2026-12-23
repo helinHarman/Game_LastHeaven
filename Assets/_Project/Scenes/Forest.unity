@@ -31891,6 +31891,8 @@ MonoBehaviour:
     count: 2
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
     count: 1
+  - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
+    count: 1
   spawnRadius: 3
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -31898,6 +31900,13 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 4608
+  scaleWithPlayerLevel: 1
+  levelOneMultiplier: 0.4
+  fullStrengthLevel: 6
+  trickleSpawn: 1
+  trickleIntervalStart: 40
+  trickleIntervalEnd: 16
+  minDistanceToPlayer: 7
 --- !u!1 &816688347
 GameObject:
   m_ObjectHideFlags: 0
@@ -31952,6 +31961,13 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 4608
+  scaleWithPlayerLevel: 1
+  levelOneMultiplier: 0.4
+  fullStrengthLevel: 6
+  trickleSpawn: 1
+  trickleIntervalStart: 40
+  trickleIntervalEnd: 16
+  minDistanceToPlayer: 7
 --- !u!1 &838464813
 GameObject:
   m_ObjectHideFlags: 0
@@ -32051,6 +32067,13 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 4608
+  scaleWithPlayerLevel: 1
+  levelOneMultiplier: 0.4
+  fullStrengthLevel: 6
+  trickleSpawn: 1
+  trickleIntervalStart: 40
+  trickleIntervalEnd: 16
+  minDistanceToPlayer: 7
 --- !u!1001 &920949752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32704,6 +32727,8 @@ MonoBehaviour:
     count: 1
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
     count: 1
+  - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
+    count: 1
   spawnRadius: 3
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -32711,6 +32736,13 @@ MonoBehaviour:
   blockingMask:
     serializedVersion: 2
     m_Bits: 4608
+  scaleWithPlayerLevel: 1
+  levelOneMultiplier: 0.4
+  fullStrengthLevel: 6
+  trickleSpawn: 1
+  trickleIntervalStart: 40
+  trickleIntervalEnd: 16
+  minDistanceToPlayer: 7
 --- !u!1 &1269361259
 GameObject:
   m_ObjectHideFlags: 0

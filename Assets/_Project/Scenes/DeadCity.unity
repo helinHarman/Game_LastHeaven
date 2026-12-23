@@ -29535,6 +29535,8 @@ MonoBehaviour:
     count: 1
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
     count: 1
+  - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
+    count: 1
   spawnRadius: 2.5
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -36555,6 +36557,8 @@ MonoBehaviour:
     count: 3
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
     count: 1
+  - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
+    count: 1
   spawnRadius: 3
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -36618,6 +36622,8 @@ MonoBehaviour:
     count: 2
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
     count: 2
+  - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
+    count: 1
   spawnRadius: 2.5
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -38455,6 +38461,8 @@ MonoBehaviour:
   - prefab: {fileID: 5821316230253583439, guid: dc488a95cfb1bf64893b5593b25f28a8, type: 3}
     count: 1
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
+    count: 1
+  - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
     count: 1
   spawnRadius: 3
   spawnOnStart: 1
