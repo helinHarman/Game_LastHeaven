@@ -1,5 +1,7 @@
 # LAST HAVEN
 
+[Project Report (PDF)](LAST_HAVEN_Project_Report.pdf)
+
 A 2D top-down zombie survival and base-building game made with Unity for **CSE 4213 Game Programming**.
 
 It is day 41 of the outbreak. Four survivors are left in a small town. Gather supplies in the Dead City and the Forest by day, build walls and feed the town, then hold off the zombie waves at night. The game text is in Turkish.
@@ -141,4 +143,4 @@ No Asset Store templates or kits are used.
 
 ## Use of AI tools
 
-The C# code, sprites and sounds were produced with Claude, an AI assistant by Anthropic. Helin set the game's design and requirements, assembled and configured the project in Unity, and play-tested and tuned it.
+The C# code, sprites and sounds were produced with Claude, an AI assistant by Anthropic. Helin and Ayşe set the game's design and requirements, assembled and configured the project in Unity, and play-tested and tuned it.
