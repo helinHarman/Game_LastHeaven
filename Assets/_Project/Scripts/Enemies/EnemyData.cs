@@ -14,6 +14,8 @@ namespace LastHaven.Enemies
         [field: Header("Genel")]
         [field: SerializeField] public string DisplayName { get; private set; } = "Zombi";
         [field: SerializeField, Min(1f)] public float MaxHealth { get; private set; } = 60f;
+        [field: Tooltip("Oyuncu bu seviyeye gelmeden EnemySpawner bu türü çıkarmaz (zorluk yavaş yavaş artsın).")]
+        [field: SerializeField, Min(1)] public int MinPlayerLevel { get; private set; } = 1;
 
         [field: Header("Hareket (birim / saniye)")]
         [field: SerializeField, Min(0f)] public float PatrolSpeed { get; private set; } = 1.2f;

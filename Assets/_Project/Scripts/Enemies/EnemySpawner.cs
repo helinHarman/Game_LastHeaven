@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using LastHaven.AI;
+using LastHaven.Core;
 using LastHaven.Progression;
 using UnityEngine;
 
@@ -14,6 +16,9 @@ namespace LastHaven.Enemies
     /// Güncelleme paketi (zorluk dengesi):
     /// - İlk seviyelerde daha az zombi: başlangıç sayısı oyuncu seviyesine göre küçülür
     ///   (Seviye 1'de yaklaşık %40, Full Strength Level'da tam sayı).
+    /// - Yeni türler sırayla: EnemyData'daki Min Player Level'dan önce o tür hiç çıkmaz, o seviyede az sayıda
+    ///   başlar ve Full Strength Level'a kadar çoğalır.
+    /// - Haritaya girince zombilerin bir kısmı (Initial Fill) hazırdır, kalanı zamanla gelir.
     /// - Sürekli üretim: alan boşalmasını beklemeden, canlı zombi sayısı sınırın altındaysa
     ///   belli aralıklarla TEK TEK yeni zombi çıkar. Aralık ilk seviyelerde uzun (yavaş), sonra kısalır.
     ///   Yeni zombi oyuncunun gözü önünde doğmasın diye oyuncuya çok yakınsa beklenir.
@@ -52,6 +57,9 @@ namespace LastHaven.Enemies
         [Tooltip("Bu seviyede ve üstünde zombi sayısı tam olur.")]
         [SerializeField, Min(2)] private int fullStrengthLevel = 6;
 
+        [Tooltip("Haritaya girince zombilerin ne kadarı hazır olsun (0.6 = %60). Kalanı Trickle Spawn ile gelir.")]
+        [SerializeField, Range(0.1f, 1f)] private float initialFill = 0.6f;
+
         [Tooltip("Açıksa alan boşalmasını beklemeden zombiler tek tek, aralıklarla yeniden doğar.")]
         [SerializeField] private bool trickleSpawn = true;
         [Tooltip("Seviye 1'de iki zombi arasındaki süre (saniye).")]
@@ -69,22 +77,23 @@ namespace LastHaven.Enemies
         private PlayerProgression progression;
         private float nextPlayerSearch;
 
-        /// <summary>Oyuncu seviyesine göre 0 (seviye 1) ile 1 (tam güç) arası.</summary>
-        private float Difficulty
+        private int PlayerLevel => progression != null ? progression.Level : 1;
+
+        /// <summary>'fromLevel' seviyesinde 0, Full Strength Level'da 1.</summary>
+        private float Difficulty(int fromLevel)
         {
-            get
-            {
-                if (!scaleWithPlayerLevel) return 1f;
-                int level = progression != null ? progression.Level : 1;
-                return Mathf.Clamp01((level - 1f) / Mathf.Max(1f, fullStrengthLevel - 1f));
-            }
+            if (!scaleWithPlayerLevel) return 1f;
+            return Mathf.Clamp01((PlayerLevel - fromLevel) / Mathf.Max(1f, fullStrengthLevel - fromLevel));
         }
 
-        private int ScaledCount(int count)
+        /// <summary>Bu türden, oyuncunun şu anki seviyesinde en fazla kaç zombi olmalı.</summary>
+        private int ScaledCount(SpawnEntry entry)
         {
-            if (!scaleWithPlayerLevel || count <= 0) return count;
-            float multiplier = Mathf.Lerp(levelOneMultiplier, 1f, Difficulty);
-            return Mathf.Clamp(Mathf.RoundToInt(count * multiplier), 0, count);
+            if (!scaleWithPlayerLevel || entry.count <= 0) return entry.count;
+            int minLevel = entry.prefab.Data != null ? entry.prefab.Data.MinPlayerLevel : 1;
+            if (PlayerLevel < minLevel) return 0;
+            float multiplier = Mathf.Lerp(levelOneMultiplier, 1f, Difficulty(minLevel));
+            return Mathf.Clamp(Mathf.RoundToInt(entry.count * multiplier), 0, entry.count);
         }
 
         private int MaxAlive
@@ -94,17 +103,26 @@ namespace LastHaven.Enemies
                 int total = 0;
                 foreach (SpawnEntry entry in entries)
                 {
-                    if (entry != null && entry.prefab != null) total += ScaledCount(entry.count);
+                    if (entry != null && entry.prefab != null) total += ScaledCount(entry);
                 }
                 return Mathf.Max(1, total); // Her alanda en az bir zombi olsun.
             }
         }
 
-        private void Start()
+        private IEnumerator Start()
         {
+            // Yolculukta ve kayıttan yüklemede oyuncunun seviyesi Start'tan bir kare SONRA geri gelir.
+            // Beklemezsek zombi sayısı hep Seviye 1'e göre hesaplanır.
+            while (IsPlayerLoading) yield return null;
+
             FindPlayer();
-            if (spawnOnStart) SpawnAll();
+            if (spawnOnStart) Spawn(trickleSpawn ? initialFill : 1f);
         }
+
+        /// <summary>Harita açılıyor ama oyuncunun verisi henüz yüklenmedi mi? (GameSession yükleyince Playing'e geçer)</summary>
+        private static bool IsPlayerLoading =>
+            GameSession.Instance != null && GameSession.Instance.IsTraveling &&
+            GameManager.Instance != null && GameManager.Instance.CurrentState != GameState.Playing;
 
         private void FindPlayer()
         {
@@ -141,14 +159,17 @@ namespace LastHaven.Enemies
             }
         }
 
-        public void SpawnAll()
+        /// <summary>Şu anki seviyeye göre olması gereken bütün zombileri doğurur (görev saldırısı da bunu kullanır).</summary>
+        public void SpawnAll() => Spawn(1f);
+
+        private void Spawn(float fill)
         {
             hasSpawned = true;
             if (progression == null) FindPlayer();
             foreach (SpawnEntry entry in entries)
             {
                 if (entry.prefab == null) continue;
-                int count = ScaledCount(entry.count);
+                int count = Mathf.CeilToInt(ScaledCount(entry) * fill - 0.001f);
                 for (int i = 0; i < count; i++)
                 {
                     if (!TryFindSpawnPoint(out Vector2 point)) continue;
@@ -159,7 +180,7 @@ namespace LastHaven.Enemies
             nextTrickleTime = Time.time + TrickleInterval;
         }
 
-        private float TrickleInterval => Mathf.Lerp(trickleIntervalStart, trickleIntervalEnd, Difficulty) * UnityEngine.Random.Range(0.8f, 1.2f);
+        private float TrickleInterval => Mathf.Lerp(trickleIntervalStart, trickleIntervalEnd, Difficulty(1)) * UnityEngine.Random.Range(0.8f, 1.2f);
 
         /// <summary>Sürekli üretim: sınırın altındaysa aralıklarla tek zombi doğurur.</summary>
         private void UpdateTrickle()
@@ -191,7 +212,7 @@ namespace LastHaven.Enemies
             foreach (SpawnEntry entry in entries)
             {
                 if (entry == null || entry.prefab == null) continue;
-                int wanted = ScaledCount(entry.count);
+                int wanted = ScaledCount(entry);
                 int have = 0;
                 foreach (ZombieController z in alive)
                 {
@@ -211,7 +232,17 @@ namespace LastHaven.Enemies
             PathfindingGrid grid = PathfindingGrid.Instance;
             if (grid != null && grid.IsReady)
             {
-                return grid.TryGetRandomWalkablePoint(transform.position, spawnRadius, out point);
+                // Dolu kareye denk gelirse birkaç kez başka kare dene; alan çok kalabalıksa son bulunan kare kullanılır.
+                bool found = false;
+                point = transform.position;
+                for (int i = 0; i < 10; i++)
+                {
+                    if (!grid.TryGetRandomWalkablePoint(transform.position, spawnRadius, out Vector2 candidate)) continue;
+                    point = candidate;
+                    found = true;
+                    if (!IsOccupied(candidate)) break;
+                }
+                return found;
             }
 
             for (int i = 0; i < 10; i++)
@@ -221,6 +252,16 @@ namespace LastHaven.Enemies
             }
 
             point = transform.position;
+            return false;
+        }
+
+        /// <summary>Bu noktada bu spawner'ın başka bir zombisi duruyor mu? (Üst üste doğmasınlar.)</summary>
+        private bool IsOccupied(Vector2 point)
+        {
+            foreach (ZombieController zombie in alive)
+            {
+                if (zombie != null && ((Vector2)zombie.transform.position - point).sqrMagnitude < 0.5f) return true;
+            }
             return false;
         }
 

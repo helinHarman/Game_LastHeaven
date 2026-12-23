@@ -105,14 +105,6 @@ namespace LastHaven.UI
 
             howToPlay = new HowToPlayPanel(canvas.transform, ShowMain);
             controls = new ControlsPanel(canvas.transform, ShowMain);
-
-            TMP_Text footer = MenuFactory.CreateText(canvas.transform, "Footer", "Phase 9 · Görseller ve sesler geçici (placeholder)", 18,
-                TextAlignmentOptions.Center, MenuFactory.MutedColor, 0f);
-            footer.rectTransform.anchorMin = new Vector2(0.5f, 0f);
-            footer.rectTransform.anchorMax = new Vector2(0.5f, 0f);
-            footer.rectTransform.pivot = new Vector2(0.5f, 0f);
-            footer.rectTransform.anchoredPosition = new Vector2(0f, 20f);
-            footer.rectTransform.sizeDelta = new Vector2(1200f, 30f);
         }
 
         private static void PlaceTop(RectTransform rect, float y, float height)

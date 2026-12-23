@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Enemies.EnemyData
   <DisplayName>k__BackingField: "T\xFCk\xFCr\xFCc\xFC"
   <MaxHealth>k__BackingField: 45
+  <MinPlayerLevel>k__BackingField: 3
   <PatrolSpeed>k__BackingField: 1
   <ChaseSpeed>k__BackingField: 2.4
   <PatrolRadius>k__BackingField: 4

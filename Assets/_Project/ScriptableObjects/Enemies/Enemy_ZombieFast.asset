@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Enemies.EnemyData
   <DisplayName>k__BackingField: "H\u0131zl\u0131 Zombi"
   <MaxHealth>k__BackingField: 40
+  <MinPlayerLevel>k__BackingField: 2
   <PatrolSpeed>k__BackingField: 1.6
   <ChaseSpeed>k__BackingField: 4.2
   <PatrolRadius>k__BackingField: 4

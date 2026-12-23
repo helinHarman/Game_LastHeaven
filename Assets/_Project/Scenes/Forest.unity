@@ -32440,11 +32440,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Enemies.EnemySpawner
   entries:
   - prefab: {fileID: 5821316230253583439, guid: dc488a95cfb1bf64893b5593b25f28a8, type: 3}
-    count: 5
+    count: 4
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
-    count: 5
+    count: 4
   - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
-    count: 5
+    count: 4
   spawnRadius: 3
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -32455,6 +32455,7 @@ MonoBehaviour:
   scaleWithPlayerLevel: 1
   levelOneMultiplier: 0.4
   fullStrengthLevel: 6
+  initialFill: 0.6
   trickleSpawn: 1
   trickleIntervalStart: 40
   trickleIntervalEnd: 16
@@ -32505,11 +32506,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Enemies.EnemySpawner
   entries:
   - prefab: {fileID: 5821316230253583439, guid: dc488a95cfb1bf64893b5593b25f28a8, type: 3}
-    count: 10
+    count: 4
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
-    count: 10
+    count: 4
   - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
-    count: 10
+    count: 4
   spawnRadius: 3
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -32520,6 +32521,7 @@ MonoBehaviour:
   scaleWithPlayerLevel: 1
   levelOneMultiplier: 0.4
   fullStrengthLevel: 6
+  initialFill: 0.6
   trickleSpawn: 1
   trickleIntervalStart: 40
   trickleIntervalEnd: 16
@@ -32615,11 +32617,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Enemies.EnemySpawner
   entries:
   - prefab: {fileID: 5821316230253583439, guid: dc488a95cfb1bf64893b5593b25f28a8, type: 3}
-    count: 5
+    count: 4
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
-    count: 5
+    count: 4
   - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
-    count: 5
+    count: 4
   spawnRadius: 3
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -32630,6 +32632,7 @@ MonoBehaviour:
   scaleWithPlayerLevel: 1
   levelOneMultiplier: 0.4
   fullStrengthLevel: 6
+  initialFill: 0.6
   trickleSpawn: 1
   trickleIntervalStart: 40
   trickleIntervalEnd: 16
@@ -33358,11 +33361,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Enemies.EnemySpawner
   entries:
   - prefab: {fileID: 5821316230253583439, guid: dc488a95cfb1bf64893b5593b25f28a8, type: 3}
-    count: 5
+    count: 4
   - prefab: {fileID: 8484450591592151284, guid: 9611ec2b8ae45e74abd5cdd16598fe3d, type: 3}
-    count: 5
+    count: 4
   - prefab: {fileID: 994441556503180733, guid: eb853dc52d55e4647a74cb6ba0e53398, type: 3}
-    count: 5
+    count: 4
   spawnRadius: 3
   spawnOnStart: 1
   respawnWhenCleared: 0
@@ -33373,6 +33376,7 @@ MonoBehaviour:
   scaleWithPlayerLevel: 1
   levelOneMultiplier: 0.4
   fullStrengthLevel: 6
+  initialFill: 0.6
   trickleSpawn: 1
   trickleIntervalStart: 40
   trickleIntervalEnd: 16
@@ -35093,7 +35097,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1169086315988887599, guid: d791b1a4573516942977ca015fb173c7, type: 3}
       propertyPath: orthographic size
-      value: 5.625
+      value: 5.71875
       objectReference: {fileID: 0}
     - target: {fileID: 1314769864508277240, guid: d791b1a4573516942977ca015fb173c7, type: 3}
       propertyPath: m_LocalPosition.x

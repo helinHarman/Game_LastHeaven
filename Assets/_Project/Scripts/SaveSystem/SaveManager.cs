@@ -1,20 +1,14 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using LastHaven.Combat;
 using LastHaven.Core;
 using LastHaven.Defense;
 using LastHaven.InventorySystem;
-using LastHaven.Items;
 using LastHaven.Player;
-using LastHaven.Progression;
 using LastHaven.Quests;
-using LastHaven.ResourceManagement;
 using LastHaven.Settlement;
-using LastHaven.Weapons;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace LastHaven.SaveSystem
 {
@@ -27,6 +21,9 @@ namespace LastHaven.SaveSystem
     /// - Continue(): Ana menüdeki "Devam Et" ve Game Over'daki "Son Kayıttan Devam Et".
     /// - NewGame(): Her şeyi sıfırlar ve kasaba sahnesini açar.
     /// Dalga sırasında, ölüyken ya da yolculukta kayıt yapılmaz.
+    ///
+    /// Bu sınıf NE ZAMAN kaydedilip yükleneceğine karar verir. İşin kendisi üç yardımcıda:
+    /// SaveCapture (oyun -> SaveData), SaveFile (SaveData <-> disk), SaveRestore (SaveData -> oyun).
     ///
     /// Konum: _Systems prefab'ı ("Create Phase 9 Content" aracı ekler ve Database alanını bağlar).
     /// </summary>
@@ -165,12 +162,7 @@ namespace LastHaven.SaveSystem
             if (!CanSave(out message)) return false;
             try
             {
-                SaveData data = Capture();
-                string json = JsonUtility.ToJson(data, true);
-                string tempPath = SavePath + ".tmp";
-                File.WriteAllText(tempPath, json);
-                File.Copy(tempPath, SavePath, true);
-                File.Delete(tempPath);
+                SaveFile.Write(SavePath, SaveCapture.Capture(playTime));
 
                 message = automatic ? "Otomatik kayıt yapıldı." : "Oyun kaydedildi.";
                 if (logSaves) Debug.Log($"[SaveManager] {message} ({SavePath})", this);
@@ -186,117 +178,13 @@ namespace LastHaven.SaveSystem
             }
         }
 
-        private SaveData Capture()
-        {
-            SaveData data = new SaveData
-            {
-                version = SaveVersion,
-                savedAt = DateTime.Now.ToString("dd.MM.yyyy HH:mm"),
-                playTimeSeconds = playTime,
-                scene = SceneManager.GetActiveScene().name
-            };
-
-            // Oyuncu
-            GameObject player = GameObject.FindWithTag("Player");
-            if (player != null)
-            {
-                data.playerX = player.transform.position.x;
-                data.playerY = player.transform.position.y;
-                CapturePlayer(player, data.player);
-            }
-
-            // Dünya
-            GameSession session = GameSession.Instance;
-            if (session != null)
-            {
-                data.flags = session.ExportFlags();
-                foreach (KeyValuePair<string, int> pair in session.ExportNumbers()) data.numbers.Add(new KeyValue(pair.Key, pair.Value));
-            }
-
-            // Görevler
-            if (QuestManager.Instance != null)
-            {
-                foreach (QuestProgress progress in QuestManager.Instance.AllProgress)
-                {
-                    if (progress.Quest == null || string.IsNullOrEmpty(progress.Quest.QuestId)) continue;
-                    data.quests.Add(new QuestSave
-                    {
-                        questId = progress.Quest.QuestId,
-                        state = (int)progress.State,
-                        startOrder = progress.StartOrder,
-                        counts = (int[])progress.Counts.Clone()
-                    });
-                }
-            }
-
-            // Kasaba
-            SettlementManager settlement = SettlementManager.Instance;
-            if (settlement != null)
-            {
-                data.settlement.day = settlement.Day;
-                data.settlement.dayTimer = settlement.DayTimer;
-                data.settlement.morale = settlement.Morale;
-                data.settlement.residents = settlement.Residents;
-            }
-            if (SettlementStorage.Instance != null)
-            {
-                foreach (KeyValuePair<ResourceType, int> pair in SettlementStorage.Instance.ExportStock())
-                {
-                    data.settlement.stock.Add(new KeyValue(pair.Key.ToString(), pair.Value));
-                }
-            }
-            return data;
-        }
-
-        private static void CapturePlayer(GameObject player, PlayerSave save)
-        {
-            PlayerInventory inventory = player.GetComponent<PlayerInventory>();
-            if (inventory != null)
-            {
-                Inventory inv = inventory.Inventory;
-                for (int i = 0; i < inv.Capacity; i++)
-                {
-                    ItemStack slot = inv.GetSlot(i);
-                    if (slot != null && !slot.IsEmpty && slot.item != null) save.items.Add(new ItemAmount(slot.item.ItemId, slot.amount));
-                }
-            }
-
-            Health health = player.GetComponent<Health>();
-            if (health != null) save.health = health.Current;
-
-            PlayerStats stats = player.GetComponent<PlayerStats>();
-            if (stats != null)
-            {
-                save.hunger = stats.Hunger;
-                save.stamina = stats.Stamina;
-            }
-
-            PlayerProgression progression = player.GetComponent<PlayerProgression>();
-            if (progression != null)
-            {
-                save.level = progression.Level;
-                save.xp = progression.Xp;
-                save.gold = progression.Gold;
-            }
-
-            WeaponController weapons = player.GetComponent<WeaponController>();
-            if (weapons != null)
-            {
-                save.currentWeapon = weapons.CurrentWeapon != null ? weapons.CurrentWeapon.WeaponId : "";
-                foreach (KeyValuePair<WeaponData, int> pair in weapons.GetMagazineSnapshot())
-                {
-                    if (pair.Key != null) save.magazines.Add(new KeyValue(pair.Key.WeaponId, pair.Value));
-                }
-            }
-        }
-
         // ---------------- Yükle ----------------
 
         /// <summary>Ana menü için kaydın kısa özeti.</summary>
         public SaveSummary PeekSave()
         {
             SaveSummary summary = new SaveSummary();
-            SaveData data = ReadFile();
+            SaveData data = SaveFile.Read(SavePath);
             if (data == null) return summary;
             summary.exists = true;
             summary.savedAt = data.savedAt;
@@ -306,26 +194,10 @@ namespace LastHaven.SaveSystem
             return summary;
         }
 
-        private SaveData ReadFile()
-        {
-            if (!HasSave) return null;
-            try
-            {
-                SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
-                if (data == null || string.IsNullOrEmpty(data.scene)) return null;
-                return data;
-            }
-            catch (Exception e)
-            {
-                Debug.LogWarning($"[SaveManager] Kayıt dosyası okunamadı: {e.Message}", this);
-                return null;
-            }
-        }
-
         /// <summary>Kayıttan devam eder. Kayıt yoksa false döner.</summary>
         public bool Continue()
         {
-            SaveData data = ReadFile();
+            SaveData data = SaveFile.Read(SavePath);
             if (data == null || GameSession.Instance == null) return false;
             if (database == null)
             {
@@ -335,124 +207,20 @@ namespace LastHaven.SaveSystem
 
             string scene = Application.CanStreamedLevelBeLoaded(data.scene) ? data.scene : newGameScene;
             Vector3? position = scene == data.scene ? new Vector3(data.playerX, data.playerY, 0f) : (Vector3?)null;
-            bool started = GameSession.Instance.LoadScene(scene, position,
-                () => ApplyWorld(data),
+            SaveRestore restore = new SaveRestore(database);
+            return GameSession.Instance.LoadScene(scene, position,
+                () =>
+                {
+                    playTime = data.playTimeSeconds;
+                    restore.ApplyWorld(data);
+                },
                 player =>
                 {
-                    ApplyPlayer(player, data.player);
+                    restore.ApplyPlayer(player, data.player);
                     if (logSaves) Debug.Log($"[SaveManager] Kayıt yüklendi: {data.savedAt}, {scene}, gün {data.settlement.day}.", this);
                     Notify("Kayıt yüklendi.");
                 },
                 true);
-            return started;
-        }
-
-        private void ApplyWorld(SaveData data)
-        {
-            playTime = data.playTimeSeconds;
-
-            GameSession session = GameSession.Instance;
-            if (session != null)
-            {
-                List<KeyValuePair<string, int>> numbers = new List<KeyValuePair<string, int>>();
-                foreach (KeyValue entry in data.numbers)
-                {
-                    if (entry != null && !string.IsNullOrEmpty(entry.key)) numbers.Add(new KeyValuePair<string, int>(entry.key, entry.value));
-                }
-                session.ImportWorld(data.flags, numbers);
-            }
-
-            if (QuestManager.Instance != null)
-            {
-                List<QuestProgress> restored = new List<QuestProgress>();
-                foreach (QuestSave saved in data.quests)
-                {
-                    QuestData quest = database.FindQuest(saved.questId);
-                    if (quest == null)
-                    {
-                        Debug.LogWarning($"[SaveManager] Görev bulunamadı: '{saved.questId}'. Veritabanını yenile.", this);
-                        continue;
-                    }
-                    QuestProgress progress = new QuestProgress(quest, saved.startOrder);
-                    progress.State = (QuestState)Mathf.Clamp(saved.state, 0, (int)QuestState.Completed);
-                    if (saved.counts != null)
-                    {
-                        for (int i = 0; i < progress.Counts.Length && i < saved.counts.Length; i++) progress.Counts[i] = saved.counts[i];
-                    }
-                    restored.Add(progress);
-                }
-                QuestManager.Instance.RestoreProgress(restored);
-            }
-
-            if (SettlementStorage.Instance != null)
-            {
-                Dictionary<ResourceType, int> stock = new Dictionary<ResourceType, int>();
-                foreach (KeyValue entry in data.settlement.stock)
-                {
-                    if (entry != null && Enum.TryParse(entry.key, out ResourceType type)) stock[type] = entry.value;
-                }
-                SettlementStorage.Instance.RestoreStock(stock);
-            }
-
-            if (SettlementManager.Instance != null)
-            {
-                SettlementSave s = data.settlement;
-                SettlementManager.Instance.RestoreState(s.day, s.dayTimer, s.morale, s.residents);
-            }
-        }
-
-        private void ApplyPlayer(GameObject player, PlayerSave save)
-        {
-            if (player == null || save == null)
-            {
-                Debug.LogWarning("[SaveManager] Sahnede 'Player' etiketli oyuncu yok; oyuncu verisi yüklenemedi.", this);
-                return;
-            }
-
-            PlayerInventory inventory = player.GetComponent<PlayerInventory>();
-            if (inventory != null)
-            {
-                Inventory inv = inventory.Inventory;
-                for (int i = 0; i < inv.Capacity; i++)
-                {
-                    ItemStack slot = inv.GetSlot(i);
-                    if (slot != null && !slot.IsEmpty) inv.RemoveFromSlot(i, slot.amount);
-                }
-                foreach (ItemAmount entry in save.items)
-                {
-                    ItemData item = database.FindItem(entry.id);
-                    if (item == null)
-                    {
-                        Debug.LogWarning($"[SaveManager] Eşya bulunamadı: '{entry.id}'. Veritabanını yenile.", this);
-                        continue;
-                    }
-                    inv.TryAdd(item, entry.amount);
-                }
-            }
-
-            PlayerProgression progression = player.GetComponent<PlayerProgression>();
-            if (progression != null) progression.Restore(save.level, save.xp, save.gold);
-
-            // Geliştirmeler (azami can vb.) PlayerUpgrades.Start'ta GameSession'dan zaten uygulandı.
-            Health health = player.GetComponent<Health>();
-            if (health != null && save.health > 0f) health.SetCurrent(save.health);
-
-            PlayerStats stats = player.GetComponent<PlayerStats>();
-            if (stats != null && save.hunger >= 0f) stats.RestoreState(save.hunger, Mathf.Max(0f, save.stamina));
-
-            WeaponController weapons = player.GetComponent<WeaponController>();
-            if (weapons != null)
-            {
-                Dictionary<WeaponData, int> magazines = new Dictionary<WeaponData, int>();
-                foreach (KeyValue entry in save.magazines)
-                {
-                    WeaponData weapon = database.FindWeapon(entry.key);
-                    if (weapon != null) magazines[weapon] = entry.value;
-                }
-                weapons.RestoreMagazines(magazines);
-                WeaponData current = database.FindWeapon(save.currentWeapon);
-                if (current != null) weapons.Equip(current);
-            }
         }
 
         // ---------------- Yeni oyun / ana menü / çıkış ----------------
@@ -499,7 +267,7 @@ namespace LastHaven.SaveSystem
         /// <summary>SADECE TEST: kayıt dosyasını siler.</summary>
         public void DeleteSave()
         {
-            if (HasSave) File.Delete(SavePath);
+            SaveFile.Delete(SavePath);
         }
 
         private static void Notify(string message)

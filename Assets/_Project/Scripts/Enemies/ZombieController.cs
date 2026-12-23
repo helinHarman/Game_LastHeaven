@@ -1,7 +1,4 @@
 using System;
-using System.Collections.Generic;
-using LastHaven.AI;
-using LastHaven.Audio;
 using LastHaven.Characters;
 using LastHaven.Combat;
 using LastHaven.Core;
@@ -11,21 +8,16 @@ using UnityEngine;
 namespace LastHaven.Enemies
 {
     /// <summary>
-    /// Zombinin beyni: durum makinesini (Patrol, Detect, Chase, Attack, Return, Dead) çalıştırır,
-    /// hareketi, yol takibini, saldırıyı ve ölümü yönetir. Bütün sayısal ayarlar EnemyData'dan gelir;
-    /// Normal ve Fast zombi aynı script, farklı EnemyData kullanır.
+    /// Zombinin beyni: durum makinesini (Patrol, Detect, Chase, Attack, Return, Dead) çalıştırır.
+    /// İşin kendisi üç yardımcı sınıfta: ZombieTargeting (algı), ZombieMovement (hareket), ZombieCombat (saldırı).
+    /// Durumlar bu yardımcılara doğrudan değil, buradaki kısa metotlarla ulaşır.
+    ///
+    /// Bütün sayısal ayarlar EnemyData'dan gelir; Normal ve Fast zombi aynı script, farklı EnemyData kullanır.
     /// Tükürücü de bu scripti kullanır; EnemyData'sında "Spit Prefab" dolu olduğu için ek olarak
     /// Spit (tükür), Retreat (geri çekil) ve Flee (kaç) durumlarına girebilir.
     ///
     /// Konum: Zombi prefab'ının KÖK nesnesi.
     /// Gerekli: Rigidbody2D, Collider2D, Health (Team = Enemy), EnemyVision, CharacterAnimator.
-    ///
-    /// Güncelleme paketi (duvara sıkışma düzeltmesi):
-    /// - Rigidbody "Continuous" çarpışma kullanır: geri itilince ince duvarın içine giremez.
-    /// - Zombi bir duvarın/engelin İÇİNDE kalırsa en yakın boş kareye çıkarılır.
-    /// - Yürümeye çalıştığı halde 2 saniye yerinden kıpırdamazsa (duvara sürtünüyorsa) düz yürümeyi bırakıp
-    ///   A* yolunu kullanır; yine olmazsa boş kareye çıkarılır.
-    /// - Üstüne duvar inşa edilirse BuildSlot zombiyi dışarı iter (Unstick).
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(Rigidbody2D))]
@@ -46,36 +38,22 @@ namespace LastHaven.Enemies
         [SerializeField] private bool logStateChanges;
         [SerializeField] private bool drawGizmos = true;
 
-        private readonly List<Vector2> path = new List<Vector2>();
-        private int pathIndex;
-        private Vector2 desiredVelocity;
-        private float knockbackUntil;
-        private float nextTargetSearchTime;
-        private Health targetHealth;
         private ZombieState currentState;
         private CharacterAnimator characterAnimator;
         private Collider2D[] colliders;
-
-        // ---- Sıkışma kontrolü (güncelleme paketi) ----
-        private const float StuckCheckInterval = 0.5f;
-        private const float NoProgressSeconds = 2f;
-        private Collider2D bodyCollider;
-        private readonly Collider2D[] overlapBuffer = new Collider2D[4];
-        private float nextStuckCheck;
-        private Vector2 progressAnchor;
-        private float noProgressTime;
-        private int noProgressStrikes;
-        private float forcePathUntil;
+        private ZombieTargeting targeting;
+        private ZombieMovement movement;
+        private ZombieCombat combat;
 
         // ---- Diğer scriptlerin ve durumların kullandığı bilgiler ----
         public EnemyData Data => data;
         public Health Health { get; private set; }
         public EnemyVision Vision { get; private set; }
         public Rigidbody2D Body { get; private set; }
-        public Transform Target { get; private set; }
+        public Transform Target => targeting.Target;
         public Vector2 HomePosition { get; private set; }
-        public Vector2 LastKnownTargetPosition { get; private set; }
-        public float LastSeenTime { get; private set; } = float.NegativeInfinity;
+        public Vector2 LastKnownTargetPosition => targeting.LastKnownPosition;
+        public float LastSeenTime => targeting.LastSeenTime;
         public float NextAttackTime { get; set; }
         public string CurrentStateName => currentState != null ? currentState.Name : "-";
 
@@ -108,15 +86,9 @@ namespace LastHaven.Enemies
         public event Action<ZombieController> ReachedSiegeGoal;
 
         // ---- ICharacterMotor (animasyon için) ----
-        public Vector2 FacingDirection { get; private set; } = Vector2.down;
-        public bool IsMoving => desiredVelocity.sqrMagnitude > 0.01f;
-        public bool IsRunning => data != null && desiredVelocity.magnitude > data.PatrolSpeed + 0.2f;
-
-        public bool HasTarget => Target != null && targetHealth != null && !targetHealth.IsDead;
-        public Vector2 TargetAimPoint => (Vector2)Target.position + new Vector2(0f, 0.5f);
-        /// <summary>Asidin nişan noktası: oyuncunun gövdesi.</summary>
-        private Vector2 SpitAimPoint => (Vector2)Target.position + new Vector2(0f, 0.25f);
-        public float DistanceToTarget => Target != null ? Vector2.Distance(Body.position, Target.position) : float.PositiveInfinity;
+        public Vector2 FacingDirection => movement != null ? movement.FacingDirection : Vector2.down;
+        public bool IsMoving => movement != null && movement.DesiredSpeed > 0.1f;
+        public bool IsRunning => movement != null && data != null && movement.DesiredSpeed > data.PatrolSpeed + 0.2f;
 
         private void Awake()
         {
@@ -125,14 +97,6 @@ namespace LastHaven.Enemies
             Vision = GetComponent<EnemyVision>();
             characterAnimator = GetComponent<CharacterAnimator>();
             colliders = GetComponentsInChildren<Collider2D>();
-            foreach (Collider2D col in colliders)
-            {
-                if (col != null && !col.isTrigger)
-                {
-                    bodyCollider = col;
-                    break;
-                }
-            }
             Body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             HomePosition = transform.position;
 
@@ -144,6 +108,11 @@ namespace LastHaven.Enemies
             }
 
             Health.Initialize(data.MaxHealth);
+
+            Collider2D bodyCollider = Array.Find(colliders, col => !col.isTrigger);
+            targeting = new ZombieTargeting(Body, Vision);
+            movement = new ZombieMovement(Body, bodyCollider, Vision, Health, waypointTolerance, bodyRadius);
+            combat = new ZombieCombat(gameObject, data, Body, Vision, targeting);
 
             PatrolState = new ZombiePatrolState(this);
             DetectState = new ZombieDetectState(this);
@@ -176,102 +145,18 @@ namespace LastHaven.Enemies
 
         private void Update()
         {
-            AcquireTarget();
+            targeting.Acquire();
             if (IsFighting && ShouldFlee) ChangeState(FleeState);
             currentState?.Tick(Time.deltaTime);
-            CheckStuck();
-        }
-
-        // ---------------- Sıkışma (güncelleme paketi) ----------------
-
-        private void CheckStuck()
-        {
-            if (Health.IsDead || Time.time < nextStuckCheck) return;
-            float elapsed = StuckCheckInterval;
-            nextStuckCheck = Time.time + StuckCheckInterval;
-            if (Time.time < knockbackUntil) return;
-
-            // 1) Bir engelin içinde mi?
-            if (IsInsideObstacle())
-            {
-                Unstick();
-                return;
-            }
-
-            // 2) Yürümeye çalışıyor ama ilerleyemiyor mu?
-            bool trying = desiredVelocity.sqrMagnitude > 0.09f;
-            if (!trying)
-            {
-                noProgressTime = 0f;
-                noProgressStrikes = 0;
-                progressAnchor = Body.position;
-                return;
-            }
-            if ((Body.position - progressAnchor).sqrMagnitude > 0.09f)
-            {
-                noProgressTime = 0f;
-                noProgressStrikes = 0;
-                progressAnchor = Body.position;
-                return;
-            }
-
-            noProgressTime += elapsed;
-            if (noProgressTime < NoProgressSeconds) return;
-            noProgressTime = 0f;
-            progressAnchor = Body.position;
-            noProgressStrikes++;
-
-            if (noProgressStrikes == 1)
-            {
-                // Önce düz yürümeyi bırakıp ızgara yolunu kullansın (duvar köşesine sürtünme).
-                forcePathUntil = Time.time + 3f;
-                ClearPath();
-            }
-            else
-            {
-                Unstick();
-                noProgressStrikes = 0;
-            }
-        }
-
-        private bool IsInsideObstacle()
-        {
-            if (bodyCollider == null || !bodyCollider.enabled || Vision == null) return false;
-            ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
-            filter.SetLayerMask(Vision.ObstacleMask);
-            int count = bodyCollider.Overlap(filter, overlapBuffer);
-            for (int i = 0; i < count; i++)
-            {
-                Collider2D other = overlapBuffer[i];
-                if (other == null || other.attachedRigidbody == Body) continue;
-                ColliderDistance2D distance = bodyCollider.Distance(other);
-                if (distance.isOverlapped && distance.distance < -0.08f) return true; // Gerçekten içine girmiş.
-            }
-            return false;
-        }
-
-        /// <summary>Zombiyi en yakın boş kareye taşır ve yolunu sıfırlar (duvar içinde kalınca).</summary>
-        public void Unstick()
-        {
-            if (Health.IsDead) return;
-            PathfindingGrid grid = PathfindingGrid.Instance;
-            if (grid != null && grid.IsReady && grid.TryGetFreePointNear(Body.position, 4, out Vector2 free))
-            {
-                Body.position = free;
-                transform.position = free;
-                Body.linearVelocity = Vector2.zero;
-            }
-            ClearPath();
-            forcePathUntil = Time.time + 3f;
-            progressAnchor = Body.position;
-            noProgressTime = 0f;
+            movement.CheckStuck();
         }
 
         private void FixedUpdate()
         {
-            if (Health.IsDead || Time.time < knockbackUntil) return;
-            Body.linearVelocity = desiredVelocity;
+            movement.ApplyVelocity();
         }
+
+        // ---------------- Durum makinesi ----------------
 
         public void ChangeState(ZombieState next)
         {
@@ -310,112 +195,43 @@ namespace LastHaven.Enemies
         {
             if (structure == null || structure.IsDead || data == null) return;
             Vector2 direction = ((Vector2)structure.transform.position - Body.position).normalized;
-            structure.TakeDamage(new DamageInfo(data.AttackDamage, Team.Enemy, gameObject, structure.transform.position, Vector2.zero));
+            combat.HitStructure(structure);
             Face(direction);
         }
 
-        // ---------------- Hedef ve görüş ----------------
+        // ---------------- Algı (ZombieTargeting) ----------------
 
-        private void AcquireTarget()
-        {
-            if (Target != null || Time.time < nextTargetSearchTime) return;
-            nextTargetSearchTime = Time.time + 1f;
-
-            GameObject player = GameObject.FindWithTag("Player");
-            if (player != null)
-            {
-                Target = player.transform;
-                targetHealth = player.GetComponent<Health>();
-            }
-        }
+        public bool HasTarget => targeting.HasTarget;
+        public float DistanceToTarget => targeting.Distance;
 
         /// <summary>Hedefi bu menzilde görüyorsa true. Görürse son görülen konumu günceller.</summary>
-        public bool CanSeeTarget(float range)
-        {
-            if (!HasTarget) return false;
-            if (!Vision.CanSee(TargetAimPoint, range)) return false;
-
-            LastKnownTargetPosition = Target.position;
-            LastSeenTime = Time.time;
-            return true;
-        }
+        public bool CanSeeTarget(float range) => targeting.CanSee(range);
 
         /// <summary>Hedefin yerini görmeden öğrenir (ör. vurulunca).</summary>
-        public void AlertTo(Vector2 position)
-        {
-            LastKnownTargetPosition = position;
-            LastSeenTime = Time.time;
-        }
+        public void AlertTo(Vector2 position) => targeting.Remember(position);
 
-        // ---------------- Hareket ----------------
+        // ---------------- Hareket (ZombieMovement) ----------------
 
-        public void Stop()
-        {
-            desiredVelocity = Vector2.zero;
-        }
-
-        public void Face(Vector2 direction)
-        {
-            if (direction.sqrMagnitude > 0.0001f) FacingDirection = direction.normalized;
-        }
-
-        public void MoveDirectlyTowards(Vector2 point, float speed)
-        {
-            Vector2 toPoint = point - Body.position;
-            if (toPoint.sqrMagnitude < 0.0001f)
-            {
-                Stop();
-                return;
-            }
-            desiredVelocity = toPoint.normalized * speed;
-            Face(toPoint);
-        }
-
-        public bool HasDirectPathTo(Vector2 point) =>
-            Time.time >= forcePathUntil && Vision.HasClearPath(Body.position, point, bodyRadius);
+        public bool HasPath => movement.HasPath;
+        public void Stop() => movement.Stop();
+        public void Face(Vector2 direction) => movement.Face(direction);
+        public void MoveDirectlyTowards(Vector2 point, float speed) => movement.MoveDirectlyTowards(point, speed);
+        public bool HasDirectPathTo(Vector2 point) => movement.HasDirectPathTo(point);
+        public void ClearPath() => movement.ClearPath();
 
         /// <summary>A* ile hedefe yol hesaplar. Harita ızgarası yoksa düz gider.</summary>
-        public bool SetDestination(Vector2 point)
-        {
-            pathIndex = 0;
-            PathfindingGrid grid = PathfindingGrid.Instance;
-            if (grid == null || !grid.IsReady)
-            {
-                path.Clear();
-                path.Add(point);
-                return true;
-            }
-            return GridPathfinder.FindPath(grid, Body.position, point, path);
-        }
-
-        public bool HasPath => pathIndex < path.Count;
-
-        public void ClearPath()
-        {
-            path.Clear();
-            pathIndex = 0;
-        }
+        public bool SetDestination(Vector2 point) => movement.SetDestination(point);
 
         /// <summary>Hesaplanmış yolu takip eder. Yolun sonuna varınca true döner.</summary>
-        public bool FollowPath(float speed)
-        {
-            while (pathIndex < path.Count &&
-                   (path[pathIndex] - Body.position).sqrMagnitude <= waypointTolerance * waypointTolerance)
-            {
-                pathIndex++;
-            }
+        public bool FollowPath(float speed) => movement.FollowPath(speed);
 
-            if (pathIndex >= path.Count)
-            {
-                Stop();
-                return true;
-            }
+        /// <summary>Oyuncudan uzağa giden bir yol kurar. Köşeye sıkıştıysa false döner.</summary>
+        public bool TrySetEscapePath(float distance) => movement.TrySetEscapePath(Target.position, distance);
 
-            MoveDirectlyTowards(path[pathIndex], speed);
-            return false;
-        }
+        /// <summary>Zombiyi en yakın boş kareye taşır (duvar içinde kalınca). BuildSlot da çağırır.</summary>
+        public void Unstick() => movement.Unstick();
 
-        // ---------------- Geri çekilme ve kaçma ----------------
+        // ---------------- Kaçma kararı ----------------
 
         /// <summary>Oyuncuyla savaş hâlinde mi? (kovalıyor, vuruyor, tükürüyor ya da geri çekiliyor)</summary>
         private bool IsFighting => currentState == ChaseState || currentState == AttackState ||
@@ -424,38 +240,7 @@ namespace LastHaven.Enemies
         /// <summary>Canı kaçma sınırının altında mı ve kaçma bekleme süresi doldu mu?</summary>
         private bool ShouldFlee => HasTarget && Health.Normalized <= data.FleeHealthRatio && Time.time >= NextFleeTime;
 
-        // Önce oyuncunun tam tersi yön denenir, orası kapalıysa giderek yana açılır.
-        private static readonly float[] EscapeAngles = { 0f, 30f, -30f, 60f, -60f, 90f, -90f };
-
-        /// <summary>
-        /// Oyuncudan uzağa giden bir yol kurar (sonra FollowPath ile yürünür).
-        /// Hiçbir yön açık değilse, yani köşeye sıkıştıysa false döner.
-        /// </summary>
-        public bool TrySetEscapePath(float distance)
-        {
-            Vector2 away = Body.position - (Vector2)Target.position;
-            away = away.sqrMagnitude > 0.0001f ? away.normalized : -FacingDirection;
-            PathfindingGrid grid = PathfindingGrid.Instance;
-            bool hasGrid = grid != null && grid.IsReady;
-
-            foreach (float angle in EscapeAngles)
-            {
-                Vector2 direction = Quaternion.Euler(0f, 0f, angle) * away;
-                Vector2 point = Body.position + direction * distance;
-
-                bool isOpen = hasGrid ? grid.IsWalkable(point) : HasDirectPathTo(point);
-                if (!isOpen || !SetDestination(point) || !HasPath) continue;
-
-                // Yol bir engelin etrafından dolaşıp oyuncunun üstüne gidiyorsa bu yönü seçme.
-                Vector2 firstStep = (path[0] - Body.position).normalized;
-                if (Vector2.Dot(firstStep, away) > -0.3f) return true;
-            }
-
-            ClearPath();
-            return false;
-        }
-
-        // ---------------- Savaş ----------------
+        // ---------------- Savaş (ZombieCombat) ----------------
 
         public void PlayAttackAnimation()
         {
@@ -463,37 +248,13 @@ namespace LastHaven.Enemies
         }
 
         /// <summary>Saldırı animasyonunun vuruş anında çağrılır. Hedef hâlâ yakındaysa hasar verir.</summary>
-        public void PerformAttackHit()
-        {
-            if (!HasTarget) return;
-            if (DistanceToTarget > data.AttackRange * 1.25f) return;
-            if (!Vision.CanSee(TargetAimPoint, data.AttackRange * 1.5f)) return;
+        public void PerformAttackHit() => combat.HitTarget();
 
-            Vector2 direction = ((Vector2)Target.position - Body.position).normalized;
-            targetHealth.TakeDamage(new DamageInfo(data.AttackDamage, Team.Enemy, gameObject,
-                                                   Target.position, direction * data.AttackKnockback));
-        }
+        /// <summary>Ağızdan oyuncuya giden yol açık mı?</summary>
+        public bool HasLineOfFire => combat.HasLineOfFire;
 
-        /// <summary>Ağızdan oyuncuya giden yol açık mı? (asit duvar köşesine çarpmasın)</summary>
-        public bool HasLineOfFire => HasTarget && Vision.HasClearPath(Vision.EyePosition, SpitAimPoint, 0.15f);
-
-        /// <summary>Tükürme animasyonunun atış anında çağrılır: oyuncunun o anki yerine asit fırlatır.</summary>
-        public void SpitAtTarget()
-        {
-            if (!HasTarget) return;
-            Vector2 mouth = Vision.EyePosition;
-            Vector2 direction = SpitAimPoint - mouth;
-
-            Projectile acid = Instantiate(data.SpitPrefab, mouth, Quaternion.identity);
-            acid.Launch(direction, data.SpitSpeed, data.AttackDamage, data.AttackKnockback,
-                        Team.Enemy, gameObject, data.SpitRange * 1.5f);
-
-            AudioManager sounds = AudioManager.Instance;
-            if (sounds != null && sounds.Library != null)
-            {
-                sounds.PlaySfxAtPosition(sounds.Library.ZombieAttack, mouth, 0.8f);
-            }
-        }
+        /// <summary>Tükürme animasyonunun atış anında çağrılır.</summary>
+        public void SpitAtTarget() => combat.Spit();
 
         private void OnDamaged(DamageInfo info, float applied)
         {
@@ -506,8 +267,7 @@ namespace LastHaven.Enemies
 
             if (info.Knockback.sqrMagnitude > 0.0001f)
             {
-                Body.linearVelocity = info.Knockback * (1f - data.KnockbackResistance);
-                knockbackUntil = Time.time + knockbackDuration;
+                movement.Knockback(info.Knockback * (1f - data.KnockbackResistance), knockbackDuration);
             }
 
             // Vurulan zombi saldırganın peşine düşer.
@@ -548,14 +308,7 @@ namespace LastHaven.Enemies
             Gizmos.color = new Color(0.3f, 0.8f, 1f, 0.5f);
             Gizmos.DrawWireSphere(home, data.PatrolRadius);
 
-            if (!Application.isPlaying) return;
-            Gizmos.color = Color.cyan;
-            Vector3 previous = transform.position;
-            for (int i = pathIndex; i < path.Count; i++)
-            {
-                Gizmos.DrawLine(previous, path[i]);
-                previous = path[i];
-            }
+            if (movement != null) movement.DrawPathGizmos();
         }
     }
 }
