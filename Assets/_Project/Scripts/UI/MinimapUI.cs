@@ -288,8 +288,8 @@ namespace LastHaven.UI
             if (obstacle) return new Color(0.22f, 0.2f, 0.2f);
             if (n.Contains("asphalt") || n.Contains("road")) return new Color(0.27f, 0.28f, 0.3f);
             if (n.Contains("sidewalk") || n.Contains("concrete")) return new Color(0.48f, 0.48f, 0.47f);
-            if (n.Contains("floor")) return new Color(0.5f, 0.42f, 0.32f);
             if (n.Contains("forest")) return new Color(0.2f, 0.38f, 0.2f);
+            if (n.Contains("floor")) return new Color(0.5f, 0.42f, 0.32f);
             if (n.Contains("grass")) return new Color(0.3f, 0.5f, 0.25f);
             if (n.Contains("dirt") || n.Contains("path") || n.Contains("sand")) return new Color(0.5f, 0.38f, 0.24f);
             if (n.Contains("water")) return new Color(0.2f, 0.4f, 0.65f);
