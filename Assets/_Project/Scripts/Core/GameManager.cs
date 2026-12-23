@@ -87,7 +87,13 @@ namespace LastHaven.Core
             StateChanged?.Invoke(oldState, newState);
         }
 
-        /// <summary>ESC: Oynanıyorsa duraklat, duraklatılmışsa devam et. Diğer durumlarda bir şey yapmaz.</summary>
+        /// <summary>
+        /// Duraklatma menüsünün alt penceresini kapatır (PauseMenuUI atar). Alt pencere kapandıysa true döner;
+        /// o zaman ESC / Yuvarlak oyuna dönmek yerine bir önceki menüye dönmüş olur.
+        /// </summary>
+        public System.Func<bool> PauseBackHandler { get; set; }
+
+        /// <summary>ESC / Yuvarlak: Oynanıyorsa duraklat, duraklatılmışsa geri dön ya da devam et. Diğer durumlarda bir şey yapmaz.</summary>
         public void TogglePause()
         {
             if (CurrentState == GameState.Playing)
@@ -96,6 +102,7 @@ namespace LastHaven.Core
             }
             else if (CurrentState == GameState.Paused)
             {
+                if (PauseBackHandler != null && PauseBackHandler()) return;
                 SetState(GameState.Playing);
             }
         }

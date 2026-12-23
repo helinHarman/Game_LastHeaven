@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using LastHaven.Building;
 using LastHaven.Combat;
 using LastHaven.Core;
 using LastHaven.Interaction;
@@ -10,7 +11,8 @@ namespace LastHaven.Player
 {
     /// <summary>
     /// Oyuncunun yakınındaki etkileşilebilir nesneleri (IInteractable) bulur, en yakınını seçer
-    /// ve E'ye basılınca onunla etkileşir. Seçili nesne değişince FocusChanged yayınlar;
+    /// ve E'ye (gamepad: X) basılınca onunla etkileşir. Gamepad'de Üçgen sadece inşa noktalarını açar.
+    /// Seçili nesne değişince FocusChanged yayınlar;
     /// InteractionPromptUI ekrana "[E] Topla: ..." yazısını buna göre koyar.
     ///
     /// Konum: Player prefab'ının KÖK nesnesi.
@@ -56,7 +58,11 @@ namespace LastHaven.Player
         private void Start()
         {
             input = GameManager.Instance != null ? GameManager.Instance.Input : null;
-            if (input != null) input.InteractPressed += OnInteractPressed;
+            if (input != null)
+            {
+                input.InteractPressed += OnInteractPressed;
+                input.BuildPressed += OnBuildPressed;
+            }
 
             if (interactableMask.value == 0)
             {
@@ -66,7 +72,11 @@ namespace LastHaven.Player
 
         private void OnDestroy()
         {
-            if (input != null) input.InteractPressed -= OnInteractPressed;
+            if (input != null)
+            {
+                input.InteractPressed -= OnInteractPressed;
+                input.BuildPressed -= OnBuildPressed;
+            }
         }
 
         private void OnDisable()
@@ -81,7 +91,7 @@ namespace LastHaven.Player
             SetFocus(FindBest());
         }
 
-        private IInteractable FindBest()
+        private IInteractable FindBest(bool onlyBuildSlots = false)
         {
             if (health != null && health.IsDead) return null;
 
@@ -94,6 +104,7 @@ namespace LastHaven.Player
             {
                 IInteractable candidate = col.GetComponentInParent<IInteractable>();
                 if (candidate == null || !candidate.CanInteract(this)) continue;
+                if (onlyBuildSlots && !(candidate is BuildSlot)) continue;
 
                 float distance = ((Vector2)col.bounds.center - Center).sqrMagnitude;
                 if (distance < bestDistance)
@@ -119,7 +130,20 @@ namespace LastHaven.Player
         {
             if (!isActiveAndEnabled) return;
 
-            IInteractable target = FindBest();
+            InteractWith(FindBest());
+        }
+
+        private void OnBuildPressed()
+        {
+            if (!isActiveAndEnabled || (health != null && health.IsDead)) return;
+
+            IInteractable slot = FindBest(true);
+            if (slot == null) Inventory.Notify("Yakında inşa noktası yok");
+            InteractWith(slot);
+        }
+
+        private void InteractWith(IInteractable target)
+        {
             if (target == null) return;
 
             target.Interact(this);

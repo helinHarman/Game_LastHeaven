@@ -25,7 +25,7 @@ namespace LastHaven.UI
 
     /// <summary>
     /// Envanter ekranı (Tab ile açılır/kapanır, ESC de kapatır).
-    /// - Kutular: sol tık seç, sağ tık kullan.
+    /// - Kutular: sol tık seç, sağ tık kullan. Klavye/gamepad: Enter ya da X seçer, tekrar basınca kullanır.
     /// - Sağda seçili eşyanın adı, kategorisi, açıklaması ve etkileri.
     /// - Butonlar: Kullan / Eline Al, 1 Bırak, Hepsini Bırak.
     /// - Üstte kategori sekmeleri: seçilmeyen kategorideki eşyalar soluklaşır.
@@ -199,6 +199,7 @@ namespace LastHaven.UI
             gm.SetState(GameState.InGameMenu);
             if (selectedSlot >= 0 && playerInventory.Inventory.GetSlot(selectedSlot).IsEmpty) selectedSlot = -1;
             Refresh();
+            if (slotViews.Count > 0) MenuNavigator.FocusFirst(slotViews[Mathf.Max(0, selectedSlot)].Selectable);
         }
 
         public void Close()
@@ -335,6 +336,9 @@ namespace LastHaven.UI
             if (rightClick && selectedSlot >= 0) playerInventory.UseItemInSlot(selectedSlot);
             Refresh();
         }
+
+        /// <summary>Enter / X: önce kutuyu seçer, zaten seçiliyse eşyayı kullanır.</summary>
+        public void OnSlotSubmitted(int index) => OnSlotClicked(index, index == selectedSlot);
 
         public void SetFilter(InventoryFilter newFilter)
         {

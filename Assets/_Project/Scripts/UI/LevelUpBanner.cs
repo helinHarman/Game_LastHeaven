@@ -1,4 +1,5 @@
 using System.Text;
+using LastHaven.Core;
 using LastHaven.Progression;
 using LastHaven.SaveSystem;
 using LastHaven.Weapons;
@@ -83,8 +84,9 @@ namespace LastHaven.UI
                     builder.Append(weapon.DisplayName);
                 }
             }
+            bool gamepad = GameManager.Instance != null && GameManager.Instance.Input.UsingGamepad;
             subtitle.text = builder.Length > 0
-                ? $"Yeni silah açıldı: <color=#ffd166>{builder}</color>\n<size=80%>Q ile seç</size>"
+                ? $"Yeni silah açıldı: <color=#ffd166>{builder}</color>\n<size=80%>{(gamepad ? "L1" : "Q")} ile seç</size>"
                 : "Daha güçlüsün. Atölye'de yeni geliştirmelere bak.";
             box.sizeDelta = new Vector2(680f, builder.Length > 0 ? 170f : 150f);
             timer = showSeconds;

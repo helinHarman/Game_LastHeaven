@@ -14,7 +14,8 @@ namespace LastHaven.UI
     /// NPC konuşma ekranı (ekranın altında). Satırlar harf harf yazılır.
     /// - E / Boşluk / Enter ya da kutuya tıklama: yazıyı tamamla, sonraki satıra geç.
     /// - Son satırda seçenekler çıkar: tıkla ya da 1-2-3 tuşlarına bas.
-    /// - ESC konuşmayı kapatır.
+    /// - Gamepad: X ilerletir, seçenekler yön tuşlarıyla gezilip X ile seçilir.
+    /// - ESC / Yuvarlak konuşmayı kapatır.
     /// Açıkken oyun durumu "Dialogue" olur: hareket ve saldırı kapalı.
     /// Seçenekler görev başlatabilir veya teslim edebilir (QuestManager).
     ///
@@ -61,7 +62,11 @@ namespace LastHaven.UI
         {
             Instance = this;
             if (panel != null) panel.SetActive(false);
-            if (advanceButton != null) advanceButton.onClick.AddListener(Advance);
+            if (advanceButton != null)
+            {
+                advanceButton.onClick.AddListener(Advance);
+                advanceButton.navigation = new Navigation { mode = Navigation.Mode.None }; // Yön tuşları sadece seçeneklerde gezsin.
+            }
             for (int i = 0; i < choiceButtons.Count; i++)
             {
                 int index = i;
@@ -161,6 +166,12 @@ namespace LastHaven.UI
             }
 
             if (Time.unscaledTime < inputBlockedUntil) return;
+            if (input != null && input.ConfirmPressedThisFrame)
+            {
+                Advance();
+                return;
+            }
+
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return;
 
@@ -190,6 +201,8 @@ namespace LastHaven.UI
         public void Advance()
         {
             if (!IsOpen || dialogue == null || Time.unscaledTime < inputBlockedUntil) return;
+            // Seçenekler ekrandayken X / Enter, seçili seçeneğe basar; ilerletme sayılmaz.
+            if (!typing && lineIndex >= dialogue.Lines.Count - 1 && visibleChoices.Count > 0) return;
             inputBlockedUntil = Time.unscaledTime + 0.1f;
 
             if (typing)

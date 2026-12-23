@@ -5,7 +5,6 @@ using LastHaven.NPC;
 using LastHaven.World;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
@@ -17,7 +16,7 @@ namespace LastHaven.UI
     /// - Haritanın adı (Sığınak / Ölü Şehir / Orman) ve kuşbakışı görüntüsü. Görüntü sahnedeki Tilemap'lerden
     ///   kodla çizilir: zemin karoları renklerine göre, duvar/ağaç gibi engeller koyu.
     /// - Beyaz nokta: sen. Kırmızı: zombiler. Sarı: harita çıkışları. Yeşil: kasaba sakinleri.
-    /// - M tuşu haritayı büyütür / küçültür. Menülerde ve ana menüde gizlenir.
+    /// - M tuşu (gamepad: yön tuşu yukarı) haritayı büyütür / küçültür. Menülerde ve ana menüde gizlenir.
     ///
     /// Konum: Kendiliğinden kurulur (UpdatePackBootstrap). Sahneye bir şey eklemek gerekmez.
     /// </summary>
@@ -45,6 +44,7 @@ namespace LastHaven.UI
         private readonly List<Image> staticDots = new List<Image>();
         private readonly List<ZombieController> zombies = new List<ZombieController>();
 
+        private InputReader input;
         private Texture2D texture;
         private Tilemap ground;
         private Tilemap obstacles;
@@ -70,6 +70,8 @@ namespace LastHaven.UI
 
         private void OnDisable()
         {
+            if (input != null) input.MapPressed -= ToggleSize;
+            input = null;
             SceneManager.sceneLoaded -= OnSceneLoaded;
             TreeChopping.TreesChanged -= MarkDirty;
         }
@@ -153,15 +155,24 @@ namespace LastHaven.UI
             if (canvas != null && canvas.gameObject.activeSelf != visible) canvas.gameObject.SetActive(visible);
         }
 
+        private void BindInput()
+        {
+            input = GameManager.Instance != null ? GameManager.Instance.Input : null;
+            if (input != null) input.MapPressed += ToggleSize;
+        }
+
+        private void ToggleSize()
+        {
+            if (!hasMap) return;
+            large = !large;
+            Layout();
+        }
+
         // ---------------- Döngü ----------------
 
         private void Update()
         {
-            if (Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame && hasMap)
-            {
-                large = !large;
-                Layout();
-            }
+            if (input == null) BindInput();
 
             if (player == null && Time.unscaledTime >= nextSearch)
             {

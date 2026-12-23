@@ -8,7 +8,8 @@ namespace LastHaven.UI
 {
     /// <summary>
     /// Duraklatma menüsü (ESC): Devam Et, Görevler, Nasıl Oynanır, Kontroller, Ayarlar, Kaydet, Ana Menü, Oyundan Çık.
-    /// GameManager durumu "Paused" olunca açılır, başka duruma geçince kapanır. ESC tekrar basılınca oyun devam eder.
+    /// GameManager durumu "Paused" olunca açılır, başka duruma geçince kapanır. ESC tekrar basılınca oyun devam eder;
+    /// alt pencere (Ayarlar, Görevler...) açıksa önce o kapanır.
     /// Menü kodla kurulur (MenuFactory); Inspector'da bağlanacak alan yok.
     ///
     /// Konum: _Systems prefab'ı ("Create Phase 9 Content" aracı ekler). Her sahnede çalışır.
@@ -85,7 +86,16 @@ namespace LastHaven.UI
             canvas.gameObject.SetActive(true);
             messageText.color = MenuFactory.MutedColor;
             messageText.text = "";
+            GameManager.Instance.PauseBackHandler = CloseSubPanel;
             ShowMain();
+        }
+
+        /// <summary>Alt pencere açıksa ana panele döner. Zaten ana paneldeysek false.</summary>
+        private bool CloseSubPanel()
+        {
+            if (mainPanel.gameObject.activeSelf) return false;
+            ShowMain();
+            return true;
         }
 
         private void ShowMain()

@@ -239,6 +239,7 @@ namespace LastHaven.UI
             scroll.verticalNormalizedPosition = 1f;
             gm.SetState(GameState.InGameMenu);
             Refresh();
+            if (rows.Count > 0) MenuNavigator.FocusFirst(rows[0].button);
         }
 
         public void Close()
@@ -456,12 +457,15 @@ namespace LastHaven.UI
             SetButton(row, offer.price.ToString(), reason.Length == 0, true);
         }
 
-        private void SetButton(Row row, string label, bool interactable, bool showCoin)
+        /// <summary>
+        /// Alınamayan satır gri görünür ama seçilebilir kalır: gamepad/klavyeyle liste gezilebilsin.
+        /// Basılırsa OnBuyClicked neden alınamadığını yazar.
+        /// </summary>
+        private void SetButton(Row row, string label, bool canBuy, bool showCoin)
         {
-            row.button.interactable = interactable;
             row.priceText.text = label;
-            row.priceText.color = interactable ? MenuFactory.TextColor : new Color(0.75f, 0.72f, 0.68f, 1f);
-            row.buttonImage.color = interactable ? new Color(0.36f, 0.55f, 0.24f, 1f) : new Color(0.3f, 0.3f, 0.3f, 1f);
+            row.priceText.color = canBuy ? MenuFactory.TextColor : new Color(0.75f, 0.72f, 0.68f, 1f);
+            row.buttonImage.color = canBuy ? new Color(0.36f, 0.55f, 0.24f, 1f) : new Color(0.3f, 0.3f, 0.3f, 1f);
             row.coinIcon.enabled = showCoin;
             row.priceText.rectTransform.offsetMin = new Vector2(showCoin ? 44f : 4f, 4f);
         }

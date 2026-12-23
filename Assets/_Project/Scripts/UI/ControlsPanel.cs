@@ -10,34 +10,37 @@ namespace LastHaven.UI
     /// Ana menü ve duraklatma menüsü ortak kullanır. Bir nesneye eklenmez; menü scriptleri kodla kurar.
     ///
     /// Bu tablo sadece YAZIDIR, tuşları kendisi atamaz. Tuşlar LastHavenControls input asset'inde
-    /// (konuşma tuşları DialogueUI'da, harita tuşu MinimapUI'da) durur; orada bir tuş değişirse Rows'u da güncelle.
-    /// Yeni bir cihaz eklemek için (ör. gamepad): Headers'a bir başlık, her satıra bir hücre ekle.
+    /// (klavyedeki konuşma tuşları DialogueUI'da) durur; orada bir tuş değişirse Rows'u da güncelle.
+    /// Yeni bir cihaz eklemek için: Headers'a bir başlık, her satıra bir hücre ekle.
     /// </summary>
     public class ControlsPanel
     {
-        private static readonly string[] Headers = { "Hareket", "Klavye ve Fare" };
+        private static readonly string[] Headers = { "Hareket", "Klavye ve Fare", "PlayStation Kolu" };
 
         private static readonly string[][] Rows =
         {
-            new[] { "Yürü", "W A S D" },
-            new[] { "Koş (dayanıklılık harcar)", "Sol Shift" },
-            new[] { "Nişan al", "Fare" },
-            new[] { "Saldır / ateş et", "Sol tık" },
-            new[] { "Şarjör değiştir", "R" },
-            new[] { "Silah değiştir", "Q" },
-            new[] { "Etkileşim: topla, konuş, inşa et", "E" },
-            new[] { "Envanter", "Tab" },
-            new[] { "Haritayı büyüt / küçült", "M" },
-            new[] { "Konuşmayı ilerlet", "E, Boşluk ya da Enter" },
-            new[] { "Konuşmada cevap seç", "1, 2, 3" },
-            new[] { "Duraklat / açık pencereyi kapat", "Esc" }
+            new[] { "Yürü", "W A S D", "Sol çubuk" },
+            new[] { "Koş (dayanıklılık harcar)", "Sol Shift", "L2" },
+            new[] { "Nişan al", "Fare", "Sağ çubuk" },
+            new[] { "Saldır / ateş et", "Sol tık", "Kare ya da R2" },
+            new[] { "Şarjör değiştir", "R", "R1" },
+            new[] { "Silah değiştir", "Q", "L1" },
+            new[] { "Etkileşim: topla, konuş", "E", "X" },
+            new[] { "İnşa et / yükselt", "E", "Üçgen" },
+            new[] { "Envanter", "Tab", "R3 (sağ çubuğa bas)" },
+            new[] { "Haritayı büyüt / küçült", "M", "Yön tuşu yukarı" },
+            new[] { "Konuşmayı ilerlet", "E, Boşluk ya da Enter", "X" },
+            new[] { "Konuşmada cevap seç", "1, 2, 3", "Yön tuşları, sonra X" },
+            new[] { "Menüde gezin", "Yön tuşları", "Yön tuşları ya da sol çubuk" },
+            new[] { "Menüde seç", "Enter", "X" },
+            new[] { "Duraklat / geri", "Esc", "Yuvarlak ya da Options" }
         };
 
         private readonly RectTransform root;
 
         public ControlsPanel(Transform parent, Action onBack)
         {
-            root = MenuFactory.CreatePanel(parent, "ControlsPanel", new Vector2(1200f, 900f));
+            root = MenuFactory.CreatePanel(parent, "ControlsPanel", new Vector2(1400f, 980f));
             root.GetComponent<VerticalLayoutGroup>().spacing = 6f;
             MenuFactory.CreateText(root, "Title", "KONTROLLER", 46, TextAlignmentOptions.Center, MenuFactory.TitleColor, 64f);
 
@@ -57,7 +60,7 @@ namespace LastHaven.UI
         private void AddRow(string[] cells, Color textColor, bool shaded)
         {
             Image background = MenuFactory.CreateImage("Row_" + cells[0], root, shaded ? UIStyle.CardHoverColor : Color.clear, false);
-            MenuFactory.SetHeight(background.gameObject, 44f);
+            MenuFactory.SetHeight(background.gameObject, 40f);
 
             HorizontalLayoutGroup layout = background.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.padding = new RectOffset(20, 20, 0, 0);

@@ -30,6 +30,7 @@ namespace LastHaven.UI
         private SettingsPanel settings;
         private HowToPlayPanel howToPlay;
         private ControlsPanel controls;
+        private InputReader input;
 
         private void Start()
         {
@@ -46,6 +47,20 @@ namespace LastHaven.UI
             MenuFactory.EnsureEventSystem();
             Build();
             ShowMain();
+
+            input = GameManager.Instance != null ? GameManager.Instance.Input : null;
+            if (input != null) input.PausePressed += OnBackPressed;
+        }
+
+        private void OnDestroy()
+        {
+            if (input != null) input.PausePressed -= OnBackPressed;
+        }
+
+        /// <summary>ESC / Yuvarlak: açık alt pencereden ana menüye döner.</summary>
+        private void OnBackPressed()
+        {
+            if (!mainPanel.gameObject.activeSelf) ShowMain();
         }
 
         private void Build()

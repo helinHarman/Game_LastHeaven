@@ -77,7 +77,7 @@ namespace LastHaven.Weapons
         public event Action AmmoChanged;
         public event Action<WeaponData> Attacked;
 
-        private Vector2 OriginPosition =>
+        public Vector2 OriginPosition =>
             attackOrigin != null ? (Vector2)attackOrigin.position : (Vector2)transform.position + new Vector2(0f, 0.5f);
 
         private void Awake()
@@ -146,13 +146,35 @@ namespace LastHaven.Weapons
             if (input == null) return;
             if (worldCamera == null) worldCamera = Camera.main;
 
-            Vector2 toPointer = input.GetPointerWorldPosition(worldCamera) - OriginPosition;
-            if (toPointer.sqrMagnitude > 0.01f) AimDirection = toPointer.normalized;
+            UpdateAim();
 
             WeaponData weapon = CurrentWeapon;
             if (weapon != null && weapon.Automatic && input.AttackHeld && input.GameplayEnabled)
             {
                 TryAttack();
+            }
+        }
+
+        /// <summary>
+        /// Fareyle: imlece doğru. Gamepad'le: sağ çubuğun yönü; çubuk bırakılınca yürüdüğün yön, durunca son yön.
+        /// </summary>
+        private void UpdateAim()
+        {
+            if (!input.UsingGamepad)
+            {
+                Vector2 toPointer = input.GetPointerWorldPosition(worldCamera) - OriginPosition;
+                if (toPointer.sqrMagnitude > 0.01f) AimDirection = toPointer.normalized;
+                return;
+            }
+
+            if (input.AimStick.sqrMagnitude > 0.09f)
+            {
+                AimDirection = input.AimStick.normalized;
+                controller.FaceDirection(AimDirection, 0.1f); // Karakter nişan aldığı yöne baksın.
+            }
+            else if (input.Move.sqrMagnitude > 0.01f)
+            {
+                AimDirection = input.Move.normalized;
             }
         }
 

@@ -1,3 +1,4 @@
+using LastHaven.Building;
 using LastHaven.Core;
 using LastHaven.Interaction;
 using LastHaven.Player;
@@ -8,6 +9,7 @@ namespace LastHaven.UI
 {
     /// <summary>
     /// Oyuncu etkileşilebilir bir şeye yaklaşınca ekranın altında "[E] Topla: Konserve" yazısını gösterir.
+    /// Gamepad kullanılıyorsa tuş adı X (inşa noktasında Üçgen) olur.
     /// PlayerInteractor'ın FocusChanged olayını dinler. Envanter/pause açıkken gizlenir.
     ///
     /// Konum: GameplayUI Canvas'ı ("LAST HAVEN > Create Inventory UI" kurar).
@@ -20,12 +22,15 @@ namespace LastHaven.UI
         [SerializeField] private string keyLabel = "E";
 
         private PlayerInteractor interactor;
+        private InputReader input;
         private IInteractable current;
         private float nextSearchTime;
 
         private void Start()
         {
             GameManager.StateChanged += OnStateChanged;
+            input = GameManager.Instance != null ? GameManager.Instance.Input : null;
+            if (input != null) input.DeviceChanged += UpdateView;
             TryBindPlayer();
             UpdateView();
         }
@@ -33,6 +38,7 @@ namespace LastHaven.UI
         private void OnDestroy()
         {
             GameManager.StateChanged -= OnStateChanged;
+            if (input != null) input.DeviceChanged -= UpdateView;
             if (interactor != null) interactor.FocusChanged -= OnFocusChanged;
         }
 
@@ -61,6 +67,12 @@ namespace LastHaven.UI
 
         private void OnStateChanged(GameState oldState, GameState newState) => UpdateView();
 
+        private string KeyName()
+        {
+            if (input == null || !input.UsingGamepad) return keyLabel;
+            return current is BuildSlot ? "Üçgen" : "X";
+        }
+
         private void UpdateView()
         {
             bool playing = GameManager.Instance == null || GameManager.Instance.IsPlaying;
@@ -68,7 +80,7 @@ namespace LastHaven.UI
             bool show = playing && alive;
 
             if (root != null) root.SetActive(show);
-            if (show && label != null) label.text = $"[{keyLabel}] {current.GetPrompt()}";
+            if (show && label != null) label.text = $"[{KeyName()}] {current.GetPrompt()}";
         }
     }
 }

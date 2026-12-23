@@ -8,12 +8,13 @@ namespace LastHaven.UI
 {
     /// <summary>
     /// Envanter ekranındaki tek bir kutu. Sol tık: seç. Sağ tık: kullan.
+    /// Klavye/gamepad: Enter ya da X seçer, seçili kutuda tekrar basınca kullanır.
     /// InventoryUI bu nesneyi şablon olarak kopyalar; elle sahneye eklenmez.
     ///
     /// Konum: "LAST HAVEN > Create Inventory UI" menüsünün oluşturduğu SlotTemplate nesnesi.
     /// </summary>
     [DisallowMultipleComponent]
-    public class InventorySlotUI : MonoBehaviour, IPointerClickHandler
+    public class InventorySlotUI : MonoBehaviour, IPointerClickHandler, ISubmitHandler
     {
         [SerializeField] private Image background;
         [SerializeField] private Image icon;
@@ -26,10 +27,16 @@ namespace LastHaven.UI
         private InventoryUI owner;
         private int index;
 
+        /// <summary>Kutunun yön tuşlarıyla gezilebilmesini sağlayan bileşen (Setup ekler).</summary>
+        public Selectable Selectable { get; private set; }
+
         public void Setup(InventoryUI newOwner, int slotIndex)
         {
             owner = newOwner;
             index = slotIndex;
+            Selectable = GetComponent<Selectable>();
+            if (Selectable == null) Selectable = gameObject.AddComponent<Selectable>();
+            Selectable.transition = Selectable.Transition.None; // Seçim çerçevesini MenuNavigator çizer.
         }
 
         public void Show(ItemStack stack, bool selected, bool dimmed)
@@ -47,6 +54,11 @@ namespace LastHaven.UI
 
             if (amountText != null) amountText.text = !empty && stack.amount > 1 ? stack.amount.ToString() : "";
             if (selectedFrame != null) selectedFrame.SetActive(selected && !empty);
+        }
+
+        public void OnSubmit(BaseEventData eventData)
+        {
+            if (owner != null) owner.OnSlotSubmitted(index);
         }
 
         public void OnPointerClick(PointerEventData eventData)
