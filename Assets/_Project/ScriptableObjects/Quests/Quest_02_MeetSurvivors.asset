@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95ea657555dfeb45af466fd1222951e, type: 3}
+  m_Name: Quest_02_MeetSurvivors
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Quests.QuestData
+  <QuestId>k__BackingField: meet_survivors
+  <Title>k__BackingField: "Yaln\u0131z De\u011Filsin"
+  <Description>k__BackingField: "Ate\u015Fin \u0131\u015F\u0131\u011F\u0131n\u0131 g\xF6ren biri y\u0131k\u0131k evlerin aras\u0131ndan sana seslendi. Ya\u015Fl\u0131 bir adam ellerini kald\u0131rm\u0131\u015F, yakla\u015F\u0131yor."
+  <Chapter>k__BackingField: 1
+  <IsMainQuest>k__BackingField: 1
+  <Objectives>k__BackingField:
+  - type: 2
+    description: "Nuri Hoca ile konu\u015F"
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: old_resident
+    requiredAmount: 1
+    consumeOnTurnIn: 1
+  <TurnInNpcId>k__BackingField: 
+  <XpReward>k__BackingField: 25
+  <GoldReward>k__BackingField: 0
+  <ItemRewards>k__BackingField: []
+  <NextQuest>k__BackingField: {fileID: 11400000, guid: 75b7fba426bb26c46a87c700c3bdacdb, type: 2}
+  <StartNextAutomatically>k__BackingField: 1

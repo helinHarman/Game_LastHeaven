@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0ac913cfcd5d244ada39982b2f0c56, type: 3}
+  m_Name: DLG_Mechanic_CityWaiting
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Dialogue.DialogueData
+  <Lines>k__BackingField:
+  - speaker: 
+    text: "\u015Eehrin g\xFCneyinde eski bir depo ve polis merkezi var. \u0130lk hafta ordu ikisini de m\xFCh\xFCrledi."
+  - speaker: 
+    text: "Sokaklar\u0131 biraz temizle, sonra gel bana neler g\xF6rd\xFC\u011F\xFCn\xFC anlat."
+  <Choices>k__BackingField: []

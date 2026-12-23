@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95ea657555dfeb45af466fd1222951e, type: 3}
+  m_Name: Quest_06_DeadCity
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Quests.QuestData
+  <QuestId>k__BackingField: dead_city
+  <Title>k__BackingField: "\xD6l\xFC \u015Eehir"
+  <Description>k__BackingField: "Konserve ve temiz su bitmek \xFCzere, Dr. Selim'in elinde neredeyse hi\xE7 sarg\u0131 kalmad\u0131. Kuzey yolundan \u015Fehir merkezine in."
+  <Chapter>k__BackingField: 2
+  <IsMainQuest>k__BackingField: 1
+  <Objectives>k__BackingField:
+  - type: 3
+    description: "\xD6l\xFC \u015Eehir'e git (kuzey yolu)"
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: arrived_DeadCity
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  - type: 3
+    description: Marketi ara (su, konserve)
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: visited_market
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  - type: 3
+    description: "Eczaneyi ara (bandaj, sa\u011Fl\u0131k kiti)"
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: visited_pharmacy
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  <TurnInNpcId>k__BackingField: 
+  <XpReward>k__BackingField: 120
+  <GoldReward>k__BackingField: 30
+  <ItemRewards>k__BackingField: []
+  <NextQuest>k__BackingField: {fileID: 11400000, guid: 0e91e792d1a9c5b4aadc956a8bd9e5d6, type: 2}
+  <StartNextAutomatically>k__BackingField: 1

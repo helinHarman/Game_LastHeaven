@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95ea657555dfeb45af466fd1222951e, type: 3}
+  m_Name: Quest_09_TownUnderAttack
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Quests.QuestData
+  <QuestId>k__BackingField: town_under_attack
+  <Title>k__BackingField: "Gece Sald\u0131r\u0131s\u0131"
+  <Description>k__BackingField: "Kamp b\xFCy\xFCd\xFCk\xE7e \u0131\u015F\u0131\u011F\u0131m\u0131z ve sesimiz uzaktan duyuluyor. Enfekteler geceleri s\xFCr\xFC h\xE2linde geliyor. Bir sald\u0131r\u0131y\u0131 p\xFCsk\xFCrt ve At\xF6lye'den bir \u015Fey al."
+  <Chapter>k__BackingField: 3
+  <IsMainQuest>k__BackingField: 1
+  <Objectives>k__BackingField:
+  - type: 3
+    description: "Gece sald\u0131r\u0131s\u0131n\u0131 p\xFCsk\xFCrt"
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: wave_defended
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  - type: 3
+    description: "At\xF6lye'den bir \u015Fey sat\u0131n al"
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: upgrade_bought
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  <TurnInNpcId>k__BackingField: 
+  <XpReward>k__BackingField: 250
+  <GoldReward>k__BackingField: 80
+  <ItemRewards>k__BackingField:
+  - item: {fileID: 11400000, guid: ddfcdab933459a547bad74df45413e68, type: 2}
+    amount: 2
+  <NextQuest>k__BackingField: {fileID: 11400000, guid: 2c0bc7f9ecc3fa04ea2186924ebec095, type: 2}
+  <StartNextAutomatically>k__BackingField: 1

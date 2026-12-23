@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0ac913cfcd5d244ada39982b2f0c56, type: 3}
+  m_Name: DLG_OldResident_Forest
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Dialogue.DialogueData
+  <Lines>k__BackingField:
+  - speaker: 
+    text: "Bat\u0131daki ormanda Hasan A\u011Fa'n\u0131n av kul\xFCbesi vard\u0131. Salg\u0131ndan \xF6nce k\u0131\u015F\u0131 orada ge\xE7irirdi."
+  - speaker: 
+    text: "Kul\xFCbede yiyecek kalm\u0131\u015F olabilir. Baltan varsa kuru a\u011Fa\xE7lar\u0131 kes, odunu kampa getir."
+  - speaker: 
+    text: "Baltas\u0131z da olur ama ellerin kanar. Baltay\u0131 At\xF6lye'den alabilirsin, Kemal Usta bir tane bileyledi."
+  <Choices>k__BackingField: []

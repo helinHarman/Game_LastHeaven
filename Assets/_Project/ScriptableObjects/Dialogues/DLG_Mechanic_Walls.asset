@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0ac913cfcd5d244ada39982b2f0c56, type: 3}
+  m_Name: DLG_Mechanic_Walls
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Dialogue.DialogueData
+  <Lines>k__BackingField:
+  - speaker: 
+    text: "Barikat yerlerini i\u015Faretledim. \xD6nce odununu ve metalini DEPO yazan sand\u0131\u011Fa b\u0131rak."
+  - speaker: 
+    text: "Sonra i\u015Faretli yerlerden birine gidip E'ye bas, '\u0130n\u015Fa Et' de. En az \xFC\xE7 par\xE7a laz\u0131m."
+  - speaker: 
+    text: "Yanlar\u0131 unutma. \xD6n\xFC kapat\u0131p yan\u0131 a\xE7\u0131k b\u0131rak\u0131rsan enfekteler dola\u015F\u0131p i\xE7eri girer."
+  - speaker: Sen
+    text: "Tamam, hemen ba\u015Fl\u0131yorum."
+  <Choices>k__BackingField: []

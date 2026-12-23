@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0ac913cfcd5d244ada39982b2f0c56, type: 3}
+  m_Name: DLG_Mechanic_Offer
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Dialogue.DialogueData
+  <Lines>k__BackingField:
+  - speaker: 
+    text: "Ben Kemal. Sanayide yirmi y\u0131l araba tamir ettim, \u015Fimdi kap\u0131 pencere tamir ediyorum."
+  - speaker: 
+    text: "O enfekte son olmayacak. Kamp\u0131n etraf\u0131na barikat \xE7ekmemiz laz\u0131m."
+  - speaker: 
+    text: Bana 10 odun ve 5 metal getir. Paletler, sac levhalar, ne bulursan.
+  <Choices>k__BackingField:
+  - text: "Tamam, getirece\u011Fim."
+    action: 1
+    quest: {fileID: 11400000, guid: 498b104047c01b548bb78eb61242e8af, type: 2}
+    nextDialogue: {fileID: 0}
+  - text: "Sonra konu\u015Fal\u0131m."
+    action: 0
+    quest: {fileID: 0}
+    nextDialogue: {fileID: 0}

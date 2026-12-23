@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05cc5801c1d69e4aaece3c175372635, type: 3}
+  m_Name: Item_Axe
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Items.ItemData
+  <ItemId>k__BackingField: axe
+  <DisplayName>k__BackingField: Balta
+  <Description>k__BackingField: "A\u011F\u0131r yak\u0131n d\xF6v\xFC\u015F silah\u0131. Demir borudan daha sert vurur. Q ile se\xE7ilir."
+  <Icon>k__BackingField: {fileID: 21300000, guid: bfa29d7d85cecee419609c24206e3e29, type: 3}
+  <Category>k__BackingField: 5
+  <MaxStack>k__BackingField: 1
+  <HealthRestore>k__BackingField: 0
+  <HungerRestore>k__BackingField: 0
+  <StaminaRestore>k__BackingField: 0
+  <Weapon>k__BackingField: {fileID: 11400000, guid: af02bd04d9f8e9d4abb79adad4dd9e54, type: 2}
+  <ResourceType>k__BackingField: 0
+  <ResourceValue>k__BackingField: 0

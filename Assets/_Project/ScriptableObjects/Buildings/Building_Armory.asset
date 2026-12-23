@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974fe7bb7caad90438b2a7a8eccd9983, type: 3}
+  m_Name: Building_Armory
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Building.BuildingData
+  <BuildingId>k__BackingField: armory
+  <DisplayName>k__BackingField: Cephanelik
+  <Description>k__BackingField: "Silah ve m\xFChimmat deposu. Tamirci hurda metalden tabanca mermisi d\xF6ker."
+  <Icon>k__BackingField: {fileID: 21300000, guid: 489d487ad6d33294190ee8d988fb3a44, type: 3}
+  <Category>k__BackingField: 3
+  <Levels>k__BackingField:
+  - levelName: Cephanelik (2 Metal = 6 mermi)
+    sprite: {fileID: 21300000, guid: 489d487ad6d33294190ee8d988fb3a44, type: 3}
+    cost:
+    - type: 4
+      amount: 6
+    - type: 5
+      amount: 8
+    requiredPlayerLevel: 3
+    maxHealth: 100
+    effectValue: 6
+  - levelName: "Geli\u015Fmi\u015F cephanelik (2 Metal = 12 mermi)"
+    sprite: {fileID: 21300000, guid: 489d487ad6d33294190ee8d988fb3a44, type: 3}
+    cost:
+    - type: 4
+      amount: 8
+    - type: 5
+      amount: 15
+    requiredPlayerLevel: 5
+    maxHealth: 100
+    effectValue: 12

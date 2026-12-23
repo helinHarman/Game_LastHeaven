@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0ff7d3f3f104a5479574c245ce084d1, type: 3}
+  m_Name: Upgrade_Stamina
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Progression.UpgradeData
+  <UpgradeId>k__BackingField: max_stamina
+  <DisplayName>k__BackingField: "Dayan\u0131kl\u0131l\u0131k"
+  <Description>k__BackingField: "Daha uzun ko\u015Fabilirsin."
+  <Stat>k__BackingField: 1
+  <Levels>k__BackingField:
+  - goldCost: 30
+    requiredPlayerLevel: 1
+    totalBonus: 20
+  - goldCost: 70
+    requiredPlayerLevel: 3
+    totalBonus: 45
+  - goldCost: 130
+    requiredPlayerLevel: 5
+    totalBonus: 75

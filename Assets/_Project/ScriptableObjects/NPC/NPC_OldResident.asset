@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9a7336197cd91448daec7e886d84c3, type: 3}
+  m_Name: NPC_OldResident
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.NPC.NPCData
+  <NpcId>k__BackingField: old_resident
+  <DisplayName>k__BackingField: Nuri Hoca
+  <Portrait>k__BackingField: {fileID: 21300000, guid: 29938be4a2475c04b878e5000c83f9f9, type: 3}
+  <Role>k__BackingField: "Emekli tarih \xF6\u011Fretmeni. Kasabay\u0131 ve insanlar\u0131n\u0131 herkesten iyi tan\u0131r."

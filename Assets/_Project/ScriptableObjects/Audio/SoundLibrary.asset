@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46275baf21c5d014aab4bf8e65c2fe65, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Audio.SoundLibrary
+  <MenuMusic>k__BackingField: {fileID: 8300000, guid: d80447d0974a08149afbebff6fb71fe1, type: 3}
+  <SettlementMusic>k__BackingField: {fileID: 8300000, guid: c17932154bb17bf409af1caa019465ce, type: 3}
+  <CityMusic>k__BackingField: {fileID: 8300000, guid: 1df8631cc9115e14a900de4c718286a8, type: 3}
+  <ForestMusic>k__BackingField: {fileID: 8300000, guid: a8d18a3381567dc44849c710a0f8c973, type: 3}
+  <CombatMusic>k__BackingField: {fileID: 8300000, guid: 5d3ca354981c4c44f97b942e0ce7882e, type: 3}
+  <FinalMusic>k__BackingField: {fileID: 8300000, guid: 2bcfe0c8366f34b4f8bbcae71236154a, type: 3}
+  <VictoryStinger>k__BackingField: {fileID: 8300000, guid: d835824bd2049a64d8de68aed588db98, type: 3}
+  <GameOverStinger>k__BackingField: {fileID: 8300000, guid: 5c2409df20abd5644a58fd97dac03f6b, type: 3}
+  <WindAmbience>k__BackingField: {fileID: 8300000, guid: 8e0f44d24e99a8b42bd278ce17b69265, type: 3}
+  <ForestAmbience>k__BackingField: {fileID: 8300000, guid: 908222a27d4b5a648a1186f0e2b4b7c7, type: 3}
+  <CityAmbience>k__BackingField: {fileID: 8300000, guid: c380ad8f86ac1b1459e66ae97b6a58a8, type: 3}
+  <CampfireLoop>k__BackingField: {fileID: 8300000, guid: d1294924e5686e8489177496a6cc86bd, type: 3}
+  <ZombieGrowls>k__BackingField:
+  - {fileID: 8300000, guid: 3441716deae04bf408dfa3138ee4b573, type: 3}
+  - {fileID: 8300000, guid: 991315e5eaea5a2478e078bfb6cc8c3a, type: 3}
+  - {fileID: 8300000, guid: 5cf19e769252f81499c922c4f6f9c5b6, type: 3}
+  <ZombieAttack>k__BackingField: {fileID: 8300000, guid: 41d77c225dfd9f546a9b3b018ccca231, type: 3}
+  <ZombieHurt>k__BackingField: {fileID: 8300000, guid: 8638bb431c686784f9552b6e911a7bbd, type: 3}
+  <ZombieDeath>k__BackingField: {fileID: 8300000, guid: b539aedc97942f7429b5d9f420ecba46, type: 3}
+  <Hit>k__BackingField: {fileID: 8300000, guid: 758fcef409ffc8847b26f094a272967f, type: 3}
+  <WallHit>k__BackingField: {fileID: 8300000, guid: 78d5f777530074944940e67815c4c296, type: 3}
+  <PlayerHurt>k__BackingField: {fileID: 8300000, guid: d3ba6e2a91c805c4a887a274dfe4b0be, type: 3}
+  <PlayerDeath>k__BackingField: {fileID: 8300000, guid: 67a49095d2723634b9a2c94d5e6884ba, type: 3}
+  <Footsteps>k__BackingField:
+  - {fileID: 8300000, guid: f98ac35123435124cbe5e327378d0fc3, type: 3}
+  - {fileID: 8300000, guid: 9752bb8131f724748a95b9017ca6a96f, type: 3}
+  <Pickup>k__BackingField: {fileID: 8300000, guid: f37776706806d124b86722d061a080e2, type: 3}
+  <UseItem>k__BackingField: {fileID: 8300000, guid: c972fe289a5254a44b0b144b0d481210, type: 3}
+  <UIClick>k__BackingField: {fileID: 8300000, guid: ff25c08e4e4e4e74bae1439a3a5c0ca2, type: 3}
+  <QuestComplete>k__BackingField: {fileID: 8300000, guid: df7dedbbdb9343a4fbb172486e30d813, type: 3}
+  <LevelUp>k__BackingField: {fileID: 8300000, guid: a4f5676f94528644885786b5e9fee5cc, type: 3}
+  <Build>k__BackingField: {fileID: 8300000, guid: 4e61ea33158c01846aedad0e59d37d0f, type: 3}
+  <WaveHorn>k__BackingField: {fileID: 8300000, guid: 5aeb3d5081db89c4e926d34eed3c1528, type: 3}
+  <Travel>k__BackingField: {fileID: 8300000, guid: 23ad7125b04508e4096bfbac77879ca7, type: 3}

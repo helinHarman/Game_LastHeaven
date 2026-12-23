@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95ea657555dfeb45af466fd1222951e, type: 3}
+  m_Name: Quest_05_FirstDefenses
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Quests.QuestData
+  <QuestId>k__BackingField: first_defenses
+  <Title>k__BackingField: "\u0130lk Savunma Hatt\u0131"
+  <Description>k__BackingField: "Kemal Usta barikat yerlerini i\u015Faretledi. Malzemeleri DEPO sand\u0131\u011F\u0131na b\u0131rak ve en az \xFC\xE7 par\xE7a \xE7it kur. Yanlar\u0131 da a\xE7\u0131k b\u0131rakma."
+  <Chapter>k__BackingField: 1
+  <IsMainQuest>k__BackingField: 1
+  <Objectives>k__BackingField:
+  - type: 3
+    description: "Malzemeleri depoya b\u0131rak"
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: deposit_materials
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  - type: 3
+    description: Barikat kur
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: built_wood_wall
+    requiredAmount: 3
+    consumeOnTurnIn: 0
+  <TurnInNpcId>k__BackingField: 
+  <XpReward>k__BackingField: 120
+  <GoldReward>k__BackingField: 30
+  <ItemRewards>k__BackingField: []
+  <NextQuest>k__BackingField: {fileID: 11400000, guid: 58d8bd8e630af4243b636a0517e6ae47, type: 2}
+  <StartNextAutomatically>k__BackingField: 1

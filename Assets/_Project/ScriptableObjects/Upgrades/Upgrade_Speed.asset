@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0ff7d3f3f104a5479574c245ce084d1, type: 3}
+  m_Name: Upgrade_Speed
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Progression.UpgradeData
+  <UpgradeId>k__BackingField: move_speed
+  <DisplayName>k__BackingField: "H\u0131z"
+  <Description>k__BackingField: "Y\xFCr\xFCme ve ko\u015Fma h\u0131z\u0131."
+  <Stat>k__BackingField: 2
+  <Levels>k__BackingField:
+  - goldCost: 50
+    requiredPlayerLevel: 2
+    totalBonus: 0.05
+  - goldCost: 110
+    requiredPlayerLevel: 4
+    totalBonus: 0.1
+  - goldCost: 200
+    requiredPlayerLevel: 6
+    totalBonus: 0.15

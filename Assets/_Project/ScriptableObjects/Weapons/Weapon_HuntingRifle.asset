@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea997dfb4a54a649873e49e7aa3204d, type: 3}
+  m_Name: Weapon_HuntingRifle
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Weapons.WeaponData
+  <WeaponId>k__BackingField: hunting_rifle
+  <DisplayName>k__BackingField: "Av T\xFCfe\u011Fi"
+  <Icon>k__BackingField: {fileID: 21300000, guid: 5e12785e8bbff174bb7d48fbe1ac4829, type: 3}
+  <Type>k__BackingField: 1
+  <RequiredLevel>k__BackingField: 4
+  <Damage>k__BackingField: 70
+  <AttackCooldown>k__BackingField: 1
+  <KnockbackForce>k__BackingField: 7
+  <MeleeRange>k__BackingField: 1.1
+  <MeleeWindup>k__BackingField: 0.1
+  <ProjectilePrefab>k__BackingField: {fileID: 4066610835953754111, guid: 4bf9d52b2df0a5949970ed2be54c7ca7, type: 3}
+  <ProjectileSpeed>k__BackingField: 22
+  <Range>k__BackingField: 14
+  <AmmoItem>k__BackingField: {fileID: 11400000, guid: a32b183835ef4394caec1d1249a18dc3, type: 2}
+  <MagazineSize>k__BackingField: 2
+  <ReloadTime>k__BackingField: 1.8
+  <SpreadAngle>k__BackingField: 1
+  <Automatic>k__BackingField: 0
+  <AttackSound>k__BackingField: {fileID: 8300000, guid: 698393d150c461e468ec8bb456dc90b6, type: 3}
+  <ReloadSound>k__BackingField: {fileID: 8300000, guid: 375799b1101816e498b9adcab84a9606, type: 3}
+  <EmptySound>k__BackingField: {fileID: 8300000, guid: e927ee81b4f69e64ca03492d35745b39, type: 3}

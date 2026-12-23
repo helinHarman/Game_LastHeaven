@@ -1,0 +1,242 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4289677007862234871
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4841453749788768226}
+  - component: {fileID: 5500007416154849953}
+  - component: {fileID: 898964662124134034}
+  - component: {fileID: 3789021362358926179}
+  - component: {fileID: 553783598032855934}
+  - component: {fileID: 6092969745509082226}
+  - component: {fileID: 6639292171960651749}
+  - component: {fileID: 2456447562219840151}
+  - component: {fileID: 2022879405482387094}
+  - component: {fileID: 4374400219596289790}
+  - component: {fileID: 3730851651562711735}
+  - component: {fileID: 5817649998888080883}
+  - component: {fileID: 2881363140646847354}
+  m_Layer: 0
+  m_Name: _Systems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4841453749788768226
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5500007416154849953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5af910e7108240d46a6053be8fd66899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Core.PersistentSystems
+--- !u!114 &898964662124134034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512fca5cd62e52f46acc40785f531f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Core.InputReader
+  actions: {fileID: -944628639613478452, guid: 900e038d17058a54eb3f72d3af94c4e3, type: 3}
+  logInput: 0
+--- !u!114 &3789021362358926179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d692fb32b0d60042aaf17d841f0fb30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Core.GameManager
+  startingState: 1
+  logStateChanges: 1
+--- !u!114 &553783598032855934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f518ea58dc846448f4c7f956816c19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Quests.QuestManager
+  startingQuest: {fileID: 11400000, guid: b25eee40a555c924f9ab5bf6af4f2548, type: 2}
+  logQuests: 1
+--- !u!114 &6092969745509082226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85a2c18103fba464fb1b81bb6b0e3c98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Settlement.SettlementStorage
+  startingStock:
+  - type: 1
+    amount: 8
+  - type: 2
+    amount: 4
+  baseCapacity: 50
+--- !u!114 &6639292171960651749
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 685e79a8011677347bff1f0336946c10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Settlement.SettlementManager
+  dayLengthSeconds: 180
+  nightStartsAt: 0.65
+  awayRaidMoraleLoss: 5
+  awayRaidFoodLoss: 2
+  foodPerResident: 1
+  startingMorale: 60
+  moraleGainWhenFed: 5
+  moraleLossWhenHungry: 15
+  logDays: 1
+--- !u!114 &2456447562219840151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ea84d90e4550aa4daa54c969667f03d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Core.GameSession
+  fadeDuration: 0.35
+  bannerDuration: 2
+  logTravel: 1
+--- !u!114 &2022879405482387094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 503b4a55ba7087f4ab6e4a1de007581b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.SaveSystem.SaveManager
+  database: {fileID: 11400000, guid: 9499f13287ba9f740ab567a4525648cb, type: 2}
+  newGameScene: SandBox
+  mainMenuScene: MainMenu
+  fileName: lasthaven_save.json
+  autoSaveOnArrival: 1
+  autoSaveOnNewDay: 1
+  logSaves: 1
+--- !u!114 &4374400219596289790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb8f8d36d2823f244907491b754f4827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.UI.PauseMenuUI
+  sortingOrder: 60
+--- !u!114 &3730851651562711735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d551cd844189814abcdebb0c244a235, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.UI.EndScreenUI
+  sortingOrder: 80
+  loseWhenMoraleZero: 1
+  victoryDelay: 3
+--- !u!114 &5817649998888080883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9743820c1edd1214caf5f9c274a2f4e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Audio.AudioManager
+  library: {fileID: 11400000, guid: 2a63b4a56043cdb4799c54cfc7dbe1cb, type: 2}
+  musicLevel: 0.55
+  ambienceLevel: 0.35
+  sfxLevel: 0.9
+  pausedMusicFactor: 0.4
+  musicFadeSeconds: 1.5
+  fullVolumeDistance: 5
+  silentDistance: 18
+  sfxVoices: 16
+--- !u!114 &2881363140646847354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4289677007862234871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 153137ff2da5a7b448c094859ee3b6a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Effects.EffectsManager
+  maxParticles: 160
+  sortingLayer: Effects
+  particleSize: 0.09
+  showDamageNumbers: 1
+  numberFontSize: 4
+  numberLifetime: 0.7
+  shakeMultiplier: 1
+  hurtColor: {r: 0.75, g: 0.05, b: 0.05, a: 1}
+  lowHealthThreshold: 0.25

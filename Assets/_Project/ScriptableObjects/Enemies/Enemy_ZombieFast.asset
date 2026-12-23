@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8fde920f3e91234ea241e69a57942eb, type: 3}
+  m_Name: Enemy_ZombieFast
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Enemies.EnemyData
+  <DisplayName>k__BackingField: "H\u0131zl\u0131 Zombi"
+  <MaxHealth>k__BackingField: 40
+  <PatrolSpeed>k__BackingField: 1.6
+  <ChaseSpeed>k__BackingField: 4.2
+  <PatrolRadius>k__BackingField: 4
+  <PatrolWaitMin>k__BackingField: 1.5
+  <PatrolWaitMax>k__BackingField: 3.5
+  <DetectionRange>k__BackingField: 9
+  <LoseSightRange>k__BackingField: 14
+  <DetectDelay>k__BackingField: 0.2
+  <MemoryDuration>k__BackingField: 4
+  <AttackRange>k__BackingField: 0.9
+  <AttackDamage>k__BackingField: 8
+  <AttackCooldown>k__BackingField: 0.8
+  <AttackWindup>k__BackingField: 0.25
+  <AttackKnockback>k__BackingField: 3
+  <XpReward>k__BackingField: 30
+  <GoldReward>k__BackingField: 8
+  <GoldPerDamage>k__BackingField: 0.05
+  <KnockbackResistance>k__BackingField: 0
+  <CorpseDuration>k__BackingField: 6

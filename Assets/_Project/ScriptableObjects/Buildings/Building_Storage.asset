@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974fe7bb7caad90438b2a7a8eccd9983, type: 3}
+  m_Name: Building_Storage
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Building.BuildingData
+  <BuildingId>k__BackingField: storage
+  <DisplayName>k__BackingField: Depo
+  <Description>k__BackingField: "Kasaba stoklar\u0131n\u0131n kapasitesini art\u0131r\u0131r. \u0130\xE7ine \xE7antandaki odun, metal, yiyecek, su ve ilac\u0131 b\u0131rakabilirsin."
+  <Icon>k__BackingField: {fileID: 21300000, guid: e4db9865d4ce2fe48bcfb758bad147f7, type: 3}
+  <Category>k__BackingField: 1
+  <Levels>k__BackingField:
+  - levelName: "K\xFC\xE7\xFCk depo (+50 kapasite)"
+    sprite: {fileID: 21300000, guid: e4db9865d4ce2fe48bcfb758bad147f7, type: 3}
+    cost:
+    - type: 4
+      amount: 10
+    requiredPlayerLevel: 1
+    maxHealth: 100
+    effectValue: 50
+  - levelName: "B\xFCy\xFCk depo (+100 kapasite)"
+    sprite: {fileID: 21300000, guid: e4db9865d4ce2fe48bcfb758bad147f7, type: 3}
+    cost:
+    - type: 4
+      amount: 15
+    - type: 5
+      amount: 5
+    requiredPlayerLevel: 2
+    maxHealth: 100
+    effectValue: 100
+  - levelName: Ambar (+200 kapasite)
+    sprite: {fileID: 21300000, guid: e4db9865d4ce2fe48bcfb758bad147f7, type: 3}
+    cost:
+    - type: 4
+      amount: 10
+    - type: 5
+      amount: 15
+    requiredPlayerLevel: 4
+    maxHealth: 100
+    effectValue: 200

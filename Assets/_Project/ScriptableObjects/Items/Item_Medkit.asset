@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f05cc5801c1d69e4aaece3c175372635, type: 3}
+  m_Name: Item_Medkit
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Items.ItemData
+  <ItemId>k__BackingField: medkit
+  <DisplayName>k__BackingField: "Sa\u011Fl\u0131k Kiti"
+  <Description>k__BackingField: "Eczaneden kalma ilk yard\u0131m \xE7antas\u0131: sarg\u0131, antiseptik, a\u011Fr\u0131 kesici. Can\u0131n\u0131n b\xFCy\xFCk k\u0131sm\u0131n\u0131 geri getirir."
+  <Icon>k__BackingField: {fileID: 21300000, guid: 2b1e467b7cded5e4592191cf0b69d0e6, type: 3}
+  <Category>k__BackingField: 2
+  <MaxStack>k__BackingField: 3
+  <HealthRestore>k__BackingField: 75
+  <HungerRestore>k__BackingField: 0
+  <StaminaRestore>k__BackingField: 0
+  <Weapon>k__BackingField: {fileID: 0}
+  <ResourceType>k__BackingField: 3
+  <ResourceValue>k__BackingField: 3

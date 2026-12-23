@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aea997dfb4a54a649873e49e7aa3204d, type: 3}
+  m_Name: Weapon_PotatoSack
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Weapons.WeaponData
+  <WeaponId>k__BackingField: potato_sack
+  <DisplayName>k__BackingField: Kalas
+  <Icon>k__BackingField: {fileID: 21300000, guid: e27ad148d9f61ff47825af8e3bf3f522, type: 3}
+  <Type>k__BackingField: 0
+  <RequiredLevel>k__BackingField: 1
+  <Damage>k__BackingField: 20
+  <AttackCooldown>k__BackingField: 0.8
+  <KnockbackForce>k__BackingField: 9
+  <MeleeRange>k__BackingField: 1.2
+  <MeleeWindup>k__BackingField: 0.15
+  <ProjectilePrefab>k__BackingField: {fileID: 0}
+  <ProjectileSpeed>k__BackingField: 18
+  <Range>k__BackingField: 10
+  <AmmoItem>k__BackingField: {fileID: 0}
+  <MagazineSize>k__BackingField: 12
+  <ReloadTime>k__BackingField: 1.2
+  <SpreadAngle>k__BackingField: 2
+  <Automatic>k__BackingField: 0
+  <AttackSound>k__BackingField: {fileID: 8300000, guid: c63fceb9b971bb6448fa9e2b92d2089b, type: 3}
+  <ReloadSound>k__BackingField: {fileID: 0}
+  <EmptySound>k__BackingField: {fileID: 0}

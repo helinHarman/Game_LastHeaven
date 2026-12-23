@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e0ac913cfcd5d244ada39982b2f0c56, type: 3}
+  m_Name: DLG_OldResident_AfterAttack
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Dialogue.DialogueData
+  <Lines>k__BackingField:
+  - speaker: 
+    text: "\u0130yi i\u015F \xE7\u0131kard\u0131n evlat. Ama ate\u015Fi g\xF6ren tek o de\u011Fildi, emin ol."
+  - speaker: 
+    text: "Kemal Usta'yla konu\u015F. Etraf\u0131m\u0131z\u0131 kapatmazsak bu gece yine gelirler."
+  <Choices>k__BackingField: []

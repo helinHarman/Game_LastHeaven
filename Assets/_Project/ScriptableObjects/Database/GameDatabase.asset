@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96b8b1835974d99418c55c796ca47ecf, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.SaveSystem.GameDatabase
+  <Items>k__BackingField:
+  - {fileID: 11400000, guid: 555961321e63fef49a0024f67c6a72ef, type: 2}
+  - {fileID: 11400000, guid: b2850f9e781a0754286ff246578b3994, type: 2}
+  - {fileID: 11400000, guid: 0df90d30c69239f448083c98d17ef88b, type: 2}
+  - {fileID: 11400000, guid: 6fe85a9c5d05cba4592fe3c1f5a7efe3, type: 2}
+  - {fileID: 11400000, guid: efe10cf5bc20d374da60824d48eba1e6, type: 2}
+  - {fileID: 11400000, guid: ddfcdab933459a547bad74df45413e68, type: 2}
+  - {fileID: 11400000, guid: bf8128f0361c0fb40b8a907c0d8e794e, type: 2}
+  - {fileID: 11400000, guid: 7b41d431f13bedc49922d2ec3a561873, type: 2}
+  - {fileID: 11400000, guid: e08df128c79e45f479887698fc5c20f2, type: 2}
+  - {fileID: 11400000, guid: 456c89d948eac1148bebefb72f4e9408, type: 2}
+  - {fileID: 11400000, guid: 5592d4fa55665eb4488d9eaec3fe4623, type: 2}
+  - {fileID: 11400000, guid: afcac1eee0208324d9e2925689d8d3d8, type: 2}
+  - {fileID: 11400000, guid: a32b183835ef4394caec1d1249a18dc3, type: 2}
+  - {fileID: 11400000, guid: c25119db784c1434fbdbb72bc8378fca, type: 2}
+  - {fileID: 11400000, guid: e0486f32b7aceaf4bb920c9cf8aacde3, type: 2}
+  <Weapons>k__BackingField:
+  - {fileID: 11400000, guid: af02bd04d9f8e9d4abb79adad4dd9e54, type: 2}
+  - {fileID: 11400000, guid: fc5fc684406a1af49b1e4ca2f7b642f8, type: 2}
+  - {fileID: 11400000, guid: 33cb05ea814d90c48ae19162a73b337e, type: 2}
+  - {fileID: 11400000, guid: f45d4c45235f451448aa84eb012d7828, type: 2}
+  - {fileID: 11400000, guid: 8ee4e8bb82d73974bbe68ba0c8600715, type: 2}
+  - {fileID: 11400000, guid: 919989394a03c2f4e8a562cadd9369fb, type: 2}
+  <Quests>k__BackingField:
+  - {fileID: 11400000, guid: b25eee40a555c924f9ab5bf6af4f2548, type: 2}
+  - {fileID: 11400000, guid: b8399e46695e47a42a7e7974cf71f457, type: 2}
+  - {fileID: 11400000, guid: 75b7fba426bb26c46a87c700c3bdacdb, type: 2}
+  - {fileID: 11400000, guid: 498b104047c01b548bb78eb61242e8af, type: 2}
+  - {fileID: 11400000, guid: a28885c90e5d8e049978762ca1a972d9, type: 2}
+  - {fileID: 11400000, guid: 58d8bd8e630af4243b636a0517e6ae47, type: 2}
+  - {fileID: 11400000, guid: 0e91e792d1a9c5b4aadc956a8bd9e5d6, type: 2}
+  - {fileID: 11400000, guid: e29ba2d1a27b79c4fa9fa31e5c539a40, type: 2}
+  - {fileID: 11400000, guid: dfd60f896b5453d4e8d4610693f5510f, type: 2}
+  - {fileID: 11400000, guid: 2c0bc7f9ecc3fa04ea2186924ebec095, type: 2}

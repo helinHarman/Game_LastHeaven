@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b95ea657555dfeb45af466fd1222951e, type: 3}
+  m_Name: Quest_07_HeartOfTheCity
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Quests.QuestData
+  <QuestId>k__BackingField: heart_of_the_city
+  <Title>k__BackingField: "\u015Eehrin Kalbi"
+  <Description>k__BackingField: "Deniz, g\xFCneydeki depo ile polis merkezinin salg\u0131n\u0131n ilk haftas\u0131nda m\xFCh\xFCrlendi\u011Fini s\xF6yl\xFCyor. \u0130kisini de ara, sokaklar\u0131 temizle ve Kemal Usta'ya anlat."
+  <Chapter>k__BackingField: 2
+  <IsMainQuest>k__BackingField: 1
+  <Objectives>k__BackingField:
+  - type: 3
+    description: Eski depoyu ara
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: visited_warehouse
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  - type: 3
+    description: Polis merkezini ara
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: visited_police
+    requiredAmount: 1
+    consumeOnTurnIn: 0
+  - type: 1
+    description: "\u015Eehirde enfekte temizle"
+    item: {fileID: 0}
+    enemy: {fileID: 0}
+    targetId: 
+    requiredAmount: 8
+    consumeOnTurnIn: 0
+  <TurnInNpcId>k__BackingField: mechanic
+  <XpReward>k__BackingField: 200
+  <GoldReward>k__BackingField: 60
+  <ItemRewards>k__BackingField:
+  - item: {fileID: 11400000, guid: 456c89d948eac1148bebefb72f4e9408, type: 2}
+    amount: 12
+  <NextQuest>k__BackingField: {fileID: 11400000, guid: e29ba2d1a27b79c4fa9fa31e5c539a40, type: 2}
+  <StartNextAutomatically>k__BackingField: 1
