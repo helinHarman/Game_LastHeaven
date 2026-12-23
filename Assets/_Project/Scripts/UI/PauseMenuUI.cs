@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace LastHaven.UI
 {
     /// <summary>
-    /// Duraklatma menüsü (ESC): Devam Et, Görevler, Ayarlar, Kaydet, Ana Menü, Oyundan Çık.
+    /// Duraklatma menüsü (ESC): Devam Et, Görevler, Nasıl Oynanır, Kontroller, Ayarlar, Kaydet, Ana Menü, Oyundan Çık.
     /// GameManager durumu "Paused" olunca açılır, başka duruma geçince kapanır. ESC tekrar basılınca oyun devam eder.
     /// Menü kodla kurulur (MenuFactory); Inspector'da bağlanacak alan yok.
     ///
@@ -24,6 +24,8 @@ namespace LastHaven.UI
         private Button saveButton;
         private SettingsPanel settings;
         private QuestLogPanel questLog;
+        private HowToPlayPanel howToPlay;
+        private ControlsPanel controls;
 
         private void Awake()
         {
@@ -52,10 +54,12 @@ namespace LastHaven.UI
             canvas = MenuFactory.CreateCanvas(transform, "PauseMenuCanvas", sortingOrder);
             MenuFactory.CreateOverlay(canvas.transform, "Overlay", MenuFactory.OverlayColor);
 
-            mainPanel = MenuFactory.CreatePanel(canvas.transform, "PausePanel", new Vector2(560f, 720f));
+            mainPanel = MenuFactory.CreatePanel(canvas.transform, "PausePanel", new Vector2(560f, 880f));
             MenuFactory.CreateText(mainPanel, "Title", "DURAKLATILDI", 48, TextAlignmentOptions.Center, MenuFactory.TitleColor, 70f);
             MenuFactory.CreateButton(mainPanel, "Devam Et", Resume);
             MenuFactory.CreateButton(mainPanel, "Görevler", ShowQuests);
+            MenuFactory.CreateButton(mainPanel, "Nasıl Oynanır", ShowHowToPlay);
+            MenuFactory.CreateButton(mainPanel, "Kontroller", ShowControls);
             MenuFactory.CreateButton(mainPanel, "Ayarlar", ShowSettings);
             saveButton = MenuFactory.CreateButton(mainPanel, "Kaydet", SaveGame);
             MenuFactory.CreateButton(mainPanel, "Ana Menü (kaydeder)", GoToMainMenu);
@@ -64,6 +68,8 @@ namespace LastHaven.UI
 
             settings = new SettingsPanel(canvas.transform, ShowMain);
             questLog = new QuestLogPanel(canvas.transform, ShowMain);
+            howToPlay = new HowToPlayPanel(canvas.transform, ShowMain);
+            controls = new ControlsPanel(canvas.transform, ShowMain);
         }
 
         private void OnStateChanged(GameState oldState, GameState newState)
@@ -86,6 +92,8 @@ namespace LastHaven.UI
         {
             settings.Hide();
             questLog.Hide();
+            howToPlay.Hide();
+            controls.Hide();
             mainPanel.gameObject.SetActive(true);
 
             SaveManager saves = SaveManager.Instance;
@@ -105,6 +113,18 @@ namespace LastHaven.UI
         {
             mainPanel.gameObject.SetActive(false);
             questLog.Show();
+        }
+
+        private void ShowHowToPlay()
+        {
+            mainPanel.gameObject.SetActive(false);
+            howToPlay.Show();
+        }
+
+        private void ShowControls()
+        {
+            mainPanel.gameObject.SetActive(false);
+            controls.Show();
         }
 
         private void Resume()

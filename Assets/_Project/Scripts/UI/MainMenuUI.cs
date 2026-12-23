@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace LastHaven.UI
 {
     /// <summary>
-    /// Ana menü: Devam Et (kayıt varsa), Yeni Oyun, Ayarlar, Çıkış.
+    /// Ana menü: Devam Et (kayıt varsa), Yeni Oyun, Nasıl Oynanır, Kontroller, Ayarlar, Çıkış.
     /// Kayıt varken Yeni Oyun'a basılırsa onay sorar (ilk kayıtta eski kaydın üstüne yazılır).
     /// Açılınca oyunu "MainMenu" durumuna alır (zaman ve kasaba günü işlemez).
     /// Menü kodla kurulur (MenuFactory). İstersen Background alanına bir resim koyabilirsin.
@@ -28,6 +28,8 @@ namespace LastHaven.UI
         private TMP_Text saveInfoText;
         private TMP_Text messageText;
         private SettingsPanel settings;
+        private HowToPlayPanel howToPlay;
+        private ControlsPanel controls;
 
         private void Start()
         {
@@ -64,13 +66,15 @@ namespace LastHaven.UI
             TMP_Text sub = MenuFactory.CreateText(canvas.transform, "Subtitle", subtitle, 32, TextAlignmentOptions.Center, MenuFactory.MutedColor, 0f);
             PlaceTop(sub.rectTransform, -300f, 50f);
 
-            mainPanel = MenuFactory.CreatePanel(canvas.transform, "MenuPanel", new Vector2(560f, 560f));
-            mainPanel.anchoredPosition = new Vector2(0f, -120f);
-            continueButton = MenuFactory.CreateButton(mainPanel, "Devam Et", ContinueGame, 70f);
+            mainPanel = MenuFactory.CreatePanel(canvas.transform, "MenuPanel", new Vector2(560f, 630f));
+            mainPanel.anchoredPosition = new Vector2(0f, -150f);
+            continueButton = MenuFactory.CreateButton(mainPanel, "Devam Et", ContinueGame, 62f);
             saveInfoText = MenuFactory.CreateText(mainPanel, "SaveInfo", "", 20, TextAlignmentOptions.Center, MenuFactory.MutedColor, 30f);
-            MenuFactory.CreateButton(mainPanel, "Yeni Oyun", NewGamePressed, 70f);
-            MenuFactory.CreateButton(mainPanel, "Ayarlar", ShowSettings, 70f);
-            MenuFactory.CreateButton(mainPanel, "Çıkış", Quit, 70f);
+            MenuFactory.CreateButton(mainPanel, "Yeni Oyun", NewGamePressed, 62f);
+            MenuFactory.CreateButton(mainPanel, "Nasıl Oynanır", ShowHowToPlay, 62f);
+            MenuFactory.CreateButton(mainPanel, "Kontroller", ShowControls, 62f);
+            MenuFactory.CreateButton(mainPanel, "Ayarlar", ShowSettings, 62f);
+            MenuFactory.CreateButton(mainPanel, "Çıkış", Quit, 62f);
             messageText = MenuFactory.CreateText(mainPanel, "Message", "", 22, TextAlignmentOptions.Center, MenuFactory.DangerColor, 40f);
 
             confirmPanel = MenuFactory.CreatePanel(canvas.transform, "ConfirmPanel", new Vector2(720f, 380f));
@@ -83,6 +87,9 @@ namespace LastHaven.UI
 
             settings = new SettingsPanel(canvas.transform, ShowMain);
             settings.GameObject.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, -120f);
+
+            howToPlay = new HowToPlayPanel(canvas.transform, ShowMain);
+            controls = new ControlsPanel(canvas.transform, ShowMain);
 
             TMP_Text footer = MenuFactory.CreateText(canvas.transform, "Footer", "Phase 9 · Görseller ve sesler geçici (placeholder)", 18,
                 TextAlignmentOptions.Center, MenuFactory.MutedColor, 0f);
@@ -105,6 +112,8 @@ namespace LastHaven.UI
         private void ShowMain()
         {
             settings.Hide();
+            howToPlay.Hide();
+            controls.Hide();
             confirmPanel.gameObject.SetActive(false);
             mainPanel.gameObject.SetActive(true);
             messageText.text = "";
@@ -131,6 +140,18 @@ namespace LastHaven.UI
         {
             mainPanel.gameObject.SetActive(false);
             settings.Show();
+        }
+
+        private void ShowHowToPlay()
+        {
+            mainPanel.gameObject.SetActive(false);
+            howToPlay.Show();
+        }
+
+        private void ShowControls()
+        {
+            mainPanel.gameObject.SetActive(false);
+            controls.Show();
         }
 
         private void ContinueGame()
