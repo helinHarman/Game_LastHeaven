@@ -48,6 +48,7 @@ namespace LastHaven.AI
                 return;
             }
             Instance = this;
+            FillWallColliders();
         }
 
         private void Start()
@@ -58,6 +59,22 @@ namespace LastHaven.AI
         private void OnDestroy()
         {
             if (Instance == this) Instance = null;
+        }
+
+        /// <summary>
+        /// Duvar karolarının birleşik collider'ı "Outlines" ayarındayken sadece çizgidir, içi boştur.
+        /// Boş kalan iç kareler yürünebilir sayılıyor, zombiler duvarın içinde doğabiliyordu.
+        /// "Polygons" ayarı duvarın içini de dolu yapar.
+        /// </summary>
+        private void FillWallColliders()
+        {
+            foreach (CompositeCollider2D wall in FindObjectsByType<CompositeCollider2D>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if ((blockingMask.value & (1 << wall.gameObject.layer)) == 0) continue;
+                if (wall.isTrigger || wall.geometryType == CompositeCollider2D.GeometryType.Polygons) continue;
+                wall.geometryType = CompositeCollider2D.GeometryType.Polygons;
+                wall.GenerateGeometry();
+            }
         }
 
         /// <summary>Bütün kareleri yeniden hesaplar. Duvar inşa edilince/yıkılınca çağrılır.</summary>

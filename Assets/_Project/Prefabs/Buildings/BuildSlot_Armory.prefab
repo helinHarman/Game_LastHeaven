@@ -98,6 +98,8 @@ MonoBehaviour:
   startLevel: 0
   spriteRenderer: {fileID: 1577285072677254307}
   ghostAlpha: 0.35
+  unlockQuest: {fileID: 11400000, guid: b25eee40a555c924f9ab5bf6af4f2548, type: 2}
+  unlockState: 3
   solidColliders:
   - {fileID: 8091565216903106139}
   rebuildPathfinding: 1

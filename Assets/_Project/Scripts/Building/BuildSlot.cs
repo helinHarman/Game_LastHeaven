@@ -5,6 +5,7 @@ using LastHaven.Enemies;
 using LastHaven.Interaction;
 using LastHaven.InventorySystem;
 using LastHaven.Player;
+using LastHaven.Quests;
 using LastHaven.UI;
 using UnityEngine;
 
@@ -36,6 +37,9 @@ namespace LastHaven.Building
     ///   (sprite yan yatmış görünmez). Hazır prefab: BuildSlot_WallSide.
     /// - Duvar inşa edilince içinde kalan zombi ya da oyuncu en yakın boş yere itilir (zombi duvara gömülmez).
     ///
+    /// Açılma: "Unlock Quest" görevi "Unlock State" durumuna gelene kadar kurulmamış yer görünmez ve E'ye cevap vermez
+    /// (binalar: Ateşi Yak bitince, çit ve kapı: Kemal Usta İlk Savunma Hattı'nı verince). Kurulmuş yapı hep görünür.
+    ///
     /// Konum: Prefabs/Buildings/BuildSlot_* prefab'larının KÖK nesnesi.
     /// </summary>
     [DisallowMultipleComponent]
@@ -49,6 +53,14 @@ namespace LastHaven.Building
         [SerializeField] private SpriteRenderer spriteRenderer;
         [Tooltip("İnşa edilmemişken yapının görünürlüğü.")]
         [SerializeField, Range(0f, 1f)] private float ghostAlpha = 0.35f;
+        [Tooltip("İnşa edilmemişken gösterilecek sprite. Boşsa 1. seviyenin sprite'ı kullanılır. Yan çitlerde komşusuyla üst üste binmeyen parça.")]
+        [SerializeField] private Sprite ghostSprite;
+
+        [Header("Açılma")]
+        [Tooltip("Bu görev aşağıdaki duruma gelene kadar kurulmamış yapı gizli kalır. Boşsa baştan görünür.")]
+        [SerializeField] private QuestData unlockQuest;
+        [Tooltip("Görev EN AZ bu duruma gelince açılır. Active = görev başlayınca, Completed = bitince.")]
+        [SerializeField] private QuestState unlockState = QuestState.Completed;
 
         [Header("Engel")]
         [Tooltip("İnşa edilince açılan katı çarpıştırıcılar (oyuncu ve zombi geçemez).")]
@@ -66,6 +78,8 @@ namespace LastHaven.Building
         public bool IsVertical => vertical;
         public int Level { get; private set; }
         public bool IsBuilt => Level > 0;
+        /// <summary>Yapı görünüyor ve kullanılabiliyor mu? Kurulmuş yapı her zaman açıktır.</summary>
+        public bool IsUnlocked => IsBuilt || unlockQuest == null || quests == null || quests.GetState(unlockQuest) >= unlockState;
         public bool IsMaxLevel => building != null && Level >= building.MaxLevel;
         public BuildingLevel CurrentLevelData => building != null ? building.GetLevel(Level) : null;
         public BuildingLevel NextLevelData => building != null ? building.GetLevel(Level + 1) : null;
@@ -75,6 +89,8 @@ namespace LastHaven.Building
 
         /// <summary>Seviye değişti: (bu yer, eski seviye, yeni seviye)</summary>
         public event Action<BuildSlot, int, int> LevelChanged;
+
+        private QuestManager quests;
 
         private void Awake()
         {
@@ -159,8 +175,22 @@ namespace LastHaven.Building
             }
         }
 
+        private void OnDestroy()
+        {
+            if (quests != null) quests.QuestsChanged -= RefreshVisibility;
+        }
+
+        /// <summary>Henüz açılmamış inşa noktasını gizler. Görev değişince ve seviye değişince çağrılır.</summary>
+        private void RefreshVisibility()
+        {
+            if (spriteRenderer != null) spriteRenderer.enabled = IsUnlocked;
+        }
+
         private void Start()
         {
+            quests = QuestManager.Instance;
+            if (quests != null) quests.QuestsChanged += RefreshVisibility;
+
             // Phase 7: Başka haritadan dönünce yapı, bırakıldığı seviyede olsun (GameSession).
             int saved = GameSession.Instance != null ? GameSession.Instance.GetInt(SessionKey, startLevel) : startLevel;
             int level = building != null ? Mathf.Clamp(saved, 0, building.MaxLevel) : 0;
@@ -228,12 +258,14 @@ namespace LastHaven.Building
             if (spriteRenderer != null && building != null)
             {
                 BuildingLevel shown = building.GetLevel(Mathf.Max(1, newLevel));
-                Sprite sprite = GetLevelSprite(shown);
+                Sprite sprite = newLevel <= 0 && ghostSprite != null ? ghostSprite : GetLevelSprite(shown);
                 if (sprite != null) spriteRenderer.sprite = sprite;
                 Color color = spriteRenderer.color;
                 color.a = newLevel > 0 ? 1f : ghostAlpha;
                 spriteRenderer.color = color;
             }
+
+            RefreshVisibility();
 
             bool solid = newLevel > 0;
             bool solidChanged = false;
@@ -260,7 +292,7 @@ namespace LastHaven.Building
             return $"{building.DisplayName} ({current?.levelName ?? $"Seviye {Level}"})";
         }
 
-        public bool CanInteract(PlayerInteractor interactor) => building != null;
+        public bool CanInteract(PlayerInteractor interactor) => building != null && IsUnlocked;
 
         public void Interact(PlayerInteractor interactor)
         {

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974fe7bb7caad90438b2a7a8eccd9983, type: 3}
+  m_Name: Building_TownGate
+  m_EditorClassIdentifier: Assembly-CSharp::LastHaven.Building.BuildingData
+  <BuildingId>k__BackingField: wood_wall
+  <DisplayName>k__BackingField: "Kasaba Kap\u0131s\u0131"
+  <Description>k__BackingField: "Sen i\xE7inden ge\xE7ebilirsin, zombiler ge\xE7emez. K\u0131rmalar\u0131 gerekir. Hasar g\xF6r\xFCrse onar\u0131labilir."
+  <Icon>k__BackingField: {fileID: 21300000, guid: 1de4944aa2cd819468a8c77167bcd28f, type: 3}
+  <Category>k__BackingField: 0
+  <Levels>k__BackingField:
+  - levelName: "Basit ah\u015Fap kap\u0131"
+    sprite: {fileID: 21300000, guid: 1de4944aa2cd819468a8c77167bcd28f, type: 3}
+    spriteVertical: {fileID: 21300000, guid: 02401894a686479b8061dd5a6b36702b, type: 3}
+    cost:
+    - type: 4
+      amount: 4
+    requiredPlayerLevel: 1
+    maxHealth: 100
+    effectValue: 0
+  - levelName: "G\xFC\xE7lendirilmi\u015F ah\u015Fap kap\u0131"
+    sprite: {fileID: 21300000, guid: c5a99262ea9872d449b053e793e6c1d7, type: 3}
+    spriteVertical: {fileID: 21300000, guid: bf2fa966d4684eb19e3101a2c43f07f0, type: 3}
+    cost:
+    - type: 4
+      amount: 6
+    - type: 5
+      amount: 1
+    requiredPlayerLevel: 2
+    maxHealth: 180
+    effectValue: 0
+  - levelName: "Metal destekli kap\u0131"
+    sprite: {fileID: 21300000, guid: f1f7d9d8bada8b741beb5101078523b1, type: 3}
+    spriteVertical: {fileID: 21300000, guid: 764997a90ae6458d8daa34c51789b5ff, type: 3}
+    cost:
+    - type: 4
+      amount: 4
+    - type: 5
+      amount: 4
+    requiredPlayerLevel: 3
+    maxHealth: 280
+    effectValue: 0
+  - levelName: "G\xFC\xE7lendirilmi\u015F metal savunma"
+    sprite: {fileID: 21300000, guid: ca3dd2e49cf127947865bf84106efca6, type: 3}
+    spriteVertical: {fileID: 21300000, guid: ab2a04cd34cf49d68f224ff80c8568a1, type: 3}
+    cost:
+    - type: 4
+      amount: 2
+    - type: 5
+      amount: 8
+    requiredPlayerLevel: 4
+    maxHealth: 400
+    effectValue: 0
+  - levelName: "Geli\u015Fmi\u015F kasaba savunmas\u0131"
+    sprite: {fileID: 21300000, guid: bc82a574976b8414db1db0dee21c461d, type: 3}
+    spriteVertical: {fileID: 21300000, guid: 6f667576a8734c04817eb61d33238ad4, type: 3}
+    cost:
+    - type: 4
+      amount: 4
+    - type: 5
+      amount: 12
+    requiredPlayerLevel: 5
+    maxHealth: 550
+    effectValue: 0

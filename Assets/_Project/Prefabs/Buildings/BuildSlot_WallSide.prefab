@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: cd632adadc817bc498ced53c858def92, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ed063c37842e4812ac4b208675c2221e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 0.35}
   m_FlipX: 0
   m_FlipY: 0
@@ -252,7 +252,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.4, y: 1}
+  m_Size: {x: 0.6, y: 1}
   m_EdgeRadius: 0
 --- !u!114 &2822258941413930679
 MonoBehaviour:
@@ -270,11 +270,14 @@ MonoBehaviour:
   startLevel: 0
   spriteRenderer: {fileID: 3907501612143223884}
   ghostAlpha: 0.35
+  ghostSprite: {fileID: 21300000, guid: ed063c37842e4812ac4b208675c2221e, type: 3}
+  unlockQuest: {fileID: 11400000, guid: a28885c90e5d8e049978762ca1a972d9, type: 2}
+  unlockState: 1
   solidColliders:
   - {fileID: 5403483063557608691}
   rebuildPathfinding: 1
   vertical: 1
-  verticalColliderSize: {x: 0.4, y: 1}
+  verticalColliderSize: {x: 0.6, y: 1}
 --- !u!114 &4738861425697166044
 MonoBehaviour:
   m_ObjectHideFlags: 0
