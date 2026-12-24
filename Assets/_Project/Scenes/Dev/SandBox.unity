@@ -15604,6 +15604,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2972739154391128926, guid: 29b27c85a7f4dd748ad4bef9eb693fec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 2972739154391128926, guid: 29b27c85a7f4dd748ad4bef9eb693fec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.11
+      objectReference: {fileID: 0}
     - target: {fileID: 3278470285491234615, guid: 29b27c85a7f4dd748ad4bef9eb693fec, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.88
@@ -15655,6 +15663,14 @@ PrefabInstance:
     - target: {fileID: 8191803830286702763, guid: 29b27c85a7f4dd748ad4bef9eb693fec, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9205116989186066319, guid: 29b27c85a7f4dd748ad4bef9eb693fec, type: 3}
+      propertyPath: m_Offset.x
+      value: 0.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 9205116989186066319, guid: 29b27c85a7f4dd748ad4bef9eb693fec, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.46
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
