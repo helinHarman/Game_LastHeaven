@@ -60,7 +60,7 @@ Script paths are relative to `Assets/_Project/Scripts/`.
 - **State machine:** Patrol, Detect, Chase, Attack, Return, Siege, Spit, Retreat, Flee and Dead. Each state is its own class in `Enemies/States/`, and `Enemies/ZombieController.cs` runs them.
 - **Detection:** range plus line of sight with `Physics2D.Linecast` (`Enemies/EnemyVision.cs`). Zombies remember where they last saw the player (`Enemies/ZombieTargeting.cs`).
 - **Pathfinding:** A* on a grid built from the Tilemap (`AI/GridPathfinder.cs`, `AI/PathfindingGrid.cs`).
-- **Night waves:** zombies walk to the campfire and break walls that block the way (`Enemies/States/ZombieSiegeState.cs`, `Defense/WaveDirector.cs`).
+- **Night waves:** zombies come from outside the town fence, walk to the campfire and break walls that block the way (`Enemies/States/ZombieSiegeState.cs`, `Defense/WaveDirector.cs`).
 - **Tunable values:** every enemy stat is in an `EnemyData` ScriptableObject.
 - **Friendly NPCs:** four townspeople with dialogue that changes with quest progress (`NPC/NPCController.cs`).
 
@@ -88,7 +88,8 @@ Script paths are relative to `Assets/_Project/Scripts/`.
 ### 5. 2D physics and interaction
 
 - Rigidbody2D movement, colliders, triggers and separate layers. Zombies use continuous collision detection so they do not pass through walls.
-- **Interactive objects:** item pickups, searchable containers, map exits, trees that can be cut down, building slots, breakable walls and the campfire.
+- **Interactive objects:** item pickups, searchable containers, map exits, trees that can be cut down, building slots, breakable walls, town gates and the campfire. The player can walk through a gate, but zombies have to break it.
+- **Building opens with the story:** building slots appear after the campfire is lit, and fence and gate slots after Kemal Usta gets his materials.
 
 ### 6. UI and HUD
 
@@ -128,7 +129,7 @@ Assets/_Project/
   Prefabs/  Sprites/  Animations/  Audio/  Fonts/
 ```
 
-`Scripts/Editor/` holds the tools that create content and draw the maps. They are not part of the build.
+`Scripts/Editor/` holds the tools that create content and draw the maps. `Scripts/Dev/` holds test shortcuts that work only in the Unity Editor. Neither is part of the build.
 
 ## Credits
 
